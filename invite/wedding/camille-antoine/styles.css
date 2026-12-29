@@ -1,0 +1,956 @@
+:root {
+  --bg-outer: #e9dfe2;
+  --bg-silk: #f6edf0;
+  --bg-silk-light: #fbf6f7;
+  --ink-primary: #2f2528;
+  --ink-muted: #6c5b60;
+  --rose-deep: #985560;
+  --rose-soft: #c78b94;
+  --sage: #6f7c66;
+  --sage-light: #96a38d;
+  --wisteria: #8b6d96;
+  --gold: #b89456;
+  --pearl-white: #fffcfd;
+  --pearl-shadow: #ccb8be;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-caps: 'Cinzel', 'Cormorant Garamond', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-outer);
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+  background: radial-gradient(circle at top, #f0e6e9 0%, #dfd2d6 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.scroll-locked,
+body.scroll-locked {
+  overflow: hidden !important;
+  height: 100vh !important;
+  touch-action: none;
+}
+
+/* Mobile-first phone shell */
+.invitation-shell {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--bg-silk);
+  /* Subtle woven linen/silk texture */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(152, 85, 96, 0.015) 0px,
+      rgba(152, 85, 96, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(111, 124, 102, 0.015) 0px,
+      rgba(111, 124, 102, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #f8f0f2 0%, #f5ebee 50%, #f7eff1 100%);
+  box-shadow: 0 24px 64px rgba(47, 37, 40, 0.18);
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Floating Audio Button */
+.floating-audio-btn {
+  position: fixed;
+  top: 18px;
+  left: max(18px, calc(50% - 197px));
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(65, 54, 57, 0.55);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.floating-audio-btn:hover {
+  transform: scale(1.06);
+  background: rgba(65, 54, 57, 0.75);
+}
+
+.floating-audio-btn .sound-wave {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.floating-audio-btn .sound-mute-line {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.floating-audio-btn.is-playing .sound-wave {
+  opacity: 1;
+}
+.floating-audio-btn.is-playing .sound-mute-line {
+  opacity: 0;
+}
+
+/* =========================================================
+   COMMON SECTION TYPOGRAPHY & REVEALS
+   ========================================================= */
+.section {
+  position: relative;
+  width: 100%;
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 2.35rem;
+  line-height: 1.08;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+}
+
+.eyebrow-label {
+  font-family: var(--font-caps);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  margin: 14px 0 18px;
+}
+
+.thin-rule {
+  width: 44px;
+  height: 1px;
+  background: rgba(47, 37, 40, 0.35);
+  margin: 14px auto;
+}
+
+.italic-note {
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   SECTION 1: HERO CURTAIN REVEAL
+   ========================================================= */
+.hero-section {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: linear-gradient(180deg, #efe4e7 0%, #f7eff1 55%, #f6edf0 100%);
+}
+
+.lace-trim-top {
+  height: 18px;
+  width: 100%;
+  background-image: radial-gradient(circle at 10px 0px, transparent 6px, #e8d9dd 6.5px, #e8d9dd 9px, transparent 9.5px);
+  background-size: 20px 18px;
+  z-index: 25;
+}
+
+/* Full-Screen Curtain Gate */
+.curtain-gate {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-section.curtains-open .curtain-gate {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  transform: none;
+  pointer-events: none;
+}
+
+.curtain-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  --inner-open: 0;
+}
+
+/* Scroll-Driven SVG Tie-Back Wool Curtains (screen_03 -> screen_04) */
+.inner-curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  display: flex;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.inner-curtain-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Revealed title behind inner curtains (driven by scroll --inner-open) */
+.hero-title-reveal {
+  position: relative;
+  z-index: 5;
+  padding-top: 62px;
+  opacity: calc(min(1, max(0, (var(--inner-open) - 0.04) / 0.56)));
+  transform: translateY(calc((1 - min(1, var(--inner-open) / 0.7)) * 14px)) scale(calc(0.95 + min(1, var(--inner-open) / 0.7) * 0.05));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.couple-names {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 2.8rem;
+  line-height: 1.05;
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.couple-names .ampersand {
+  font-size: 2.15rem;
+  margin: 2px 0;
+  color: var(--rose-deep);
+}
+
+.wedding-date {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* Valance swags at top */
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 82px;
+  display: flex;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.valance-swag {
+  flex: 1;
+  height: 68px;
+  border-radius: 0 0 50% 50%;
+  background-color: #e4d6da;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #d7c7cc 0%, #ede2e5 65%, #cfbebe 100%);
+  border-bottom: 4px dotted #fff8fa;
+  box-shadow: 0 6px 14px rgba(70, 50, 55, 0.18);
+}
+
+.valance-swag-center {
+  flex: 1.3;
+  height: 80px;
+  margin: 0 -14px;
+  z-index: 2;
+}
+
+/* Left & Right Pleated Curtains (Full-Height Gate) */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 15;
+  transition: transform 2.8s cubic-bezier(0.55, 0.05, 0.22, 1), opacity 1.1s ease 1.9s;
+  will-change: transform;
+}
+
+.curtain-left {
+  left: 0;
+  transform-origin: top left;
+}
+
+.curtain-right {
+  right: 0;
+  transform-origin: top right;
+}
+
+.curtain-pleats {
+  width: 100%;
+  height: 100%;
+  background-color: #e6d9dd;
+  /* Tactile felted wool fiber grain + ribbed vertical pleats */
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 90 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23w)' opacity='0.18'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      rgba(95, 72, 78, 0.06) 0px,
+      rgba(95, 72, 78, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #dfd1d5 0px,
+      #f3eaed 10px,
+      #cbb9be 20px,
+      #e9dfe2 29px
+    );
+  box-shadow: inset 0 -18px 28px rgba(80, 60, 65, 0.16);
+}
+
+/* Pearl trim along curtain edges */
+.pearl-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background-image: radial-gradient(circle, #fffdfd 35%, #d9c7cc 70%, transparent 72%);
+  background-size: 8px 9px;
+  background-repeat: repeat-y;
+}
+
+.pearl-edge-right {
+  right: -3px;
+}
+
+.pearl-edge-left {
+  left: -3px;
+}
+
+.pearl-edge-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 8px;
+  background-image: radial-gradient(circle, #fffdfd 35%, #d9c7cc 70%, transparent 72%);
+  background-size: 9px 8px;
+  background-repeat: repeat-x;
+}
+
+/* Open state: curtains sweep & gather outward like a gate */
+.hero-section.curtains-open .curtain-left {
+  transform: translateX(-82%) skewX(-5deg) scaleX(0.45);
+}
+
+.hero-section.curtains-open .curtain-right {
+  transform: translateX(82%) skewX(5deg) scaleX(0.45);
+}
+
+.hero-section.curtains-open .curtain-valance {
+  transform: translateY(-100%);
+  transition: transform 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.45s;
+}
+
+/* Monogram Crest Button */
+.monogram-crest {
+  position: absolute;
+  z-index: 30;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease;
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+.monogram-crest:hover {
+  transform: scale(1.04);
+}
+
+.hero-section.curtains-open .monogram-crest {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.84) translateY(18px);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Château Container & Transparent 3D Wool Assets */
+.wool-asset {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(72, 50, 56, 0.14));
+}
+
+.chateau-container {
+  position: relative;
+  width: 100%;
+  margin-top: -36px;
+  margin-bottom: -14px;
+  z-index: 8;
+}
+
+.wool-chateau {
+  transform: scale(1.06);
+  transform-origin: center bottom;
+}
+
+.rose-garland {
+  margin-top: -26px;
+  position: relative;
+  z-index: 12;
+}
+
+/* Fountain water shimmer animation */
+@keyframes fountainSpray {
+  0%, 100% { opacity: 0.65; transform: translateY(0px) scaleY(1); }
+  50% { opacity: 1; transform: translateY(-2px) scaleY(1.06); }
+}
+
+.fountain-spray {
+  transform-origin: bottom center;
+  animation: fountainSpray 1.8s ease-in-out infinite;
+}
+
+/* Scroll Cue */
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 18px;
+  font-family: var(--font-caps);
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  opacity: 0;
+  transition: opacity 0.8s ease 1.3s;
+}
+
+.hero-section.curtains-open .scroll-cue {
+  opacity: 0.85;
+}
+
+.scroll-cue svg {
+  animation: bounceCue 2s infinite;
+}
+
+@keyframes bounceCue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* =========================================================
+   SECTION 2: WELCOME & SWANS
+   ========================================================= */
+.welcome-section {
+  padding-top: 168px;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.wisteria-top-cluster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wisteria-top-cluster .wool-asset {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%);
+}
+
+.climbing-roses-frame {
+  position: absolute;
+  top: 148px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.section-inner {
+  position: relative;
+  z-index: 5;
+}
+
+.welcome-subtitle {
+  max-width: 280px;
+  margin: 18px auto 24px;
+  font-size: 1.06rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.swans-illustration {
+  margin: 10px auto -6px;
+  max-width: 390px;
+}
+
+.beaded-ribbon-divider {
+  margin: 0 -24px;
+}
+
+.arched-garland {
+  margin: 12px -24px 0;
+}
+
+/* =========================================================
+   SECTION 3: COUNTDOWN
+   ========================================================= */
+.countdown-section {
+  padding-top: 34px;
+  padding-bottom: 36px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 28px auto 34px;
+  max-width: 372px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pearl-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fcf8f9 0%, #efe1e5 70%, #dfd0d5 100%);
+  border: 5px dotted #ffffff;
+  outline: 2.5px solid #c7b1b7;
+  box-shadow:
+    inset 0 2px 6px rgba(130, 100, 108, 0.2),
+    0 6px 16px rgba(80, 58, 64, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.pearl-ring::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 148, 86, 0.45);
+  pointer-events: none;
+}
+
+.countdown-num {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-family: var(--font-caps);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+.pearl-bead-border {
+  margin: 10px -24px 28px;
+}
+
+.invitation-bridge {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.date-highlight {
+  margin-top: 12px;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+/* =========================================================
+   SECTION 4: CEREMONY & RECEPTION CARD
+   ========================================================= */
+.ceremony-section {
+  padding: 20px 18px 40px;
+}
+
+.lace-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(250, 244, 246, 0.94) 0%, rgba(244, 234, 237, 0.94) 100%);
+  border: 2px solid #cbb7bc;
+  padding: 112px 24px 48px;
+  box-shadow:
+    inset 0 0 0 6px #f7eff1,
+    inset 0 0 0 7.5px #d7c4c9,
+    0 14px 34px rgba(72, 52, 58, 0.1);
+  outline: 5px dotted #e7d8dc;
+  outline-offset: 4px;
+}
+
+.card-corner-ornaments {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.venue-name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.venue-sub {
+  font-family: var(--font-caps);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.italic-date {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 22px 0 18px;
+}
+
+.ceremony-schedule {
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: var(--ink-primary);
+  margin-bottom: 26px;
+}
+
+.action-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(47, 37, 40, 0.28);
+  padding-bottom: 3px;
+  font-family: var(--font-caps);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.action-link:hover {
+  color: var(--rose-deep);
+  border-color: var(--rose-deep);
+}
+
+/* =========================================================
+   SECTION 5: DRESS CODE
+   ========================================================= */
+.dresscode-section {
+  padding-top: 0;
+  padding-bottom: 48px;
+}
+
+.hanging-vines-curtain {
+  margin: 0 -24px -52px;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dresscode-content {
+  position: relative;
+  z-index: 5;
+}
+
+.dresscode-tier {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.65rem;
+  margin: 10px 0 16px;
+}
+
+.dresscode-note {
+  max-width: 320px;
+  margin: 0 auto 28px;
+}
+
+.guests-illustration {
+  margin: 12px -12px 0;
+}
+
+/* =========================================================
+   SECTION 6: OUR STORY (FLORAL ARCH)
+   ========================================================= */
+.story-section {
+  padding: 26px 14px 48px;
+}
+
+.floral-arch-wrapper {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wool-floral-arch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.story-content {
+  position: relative;
+  z-index: 5;
+  max-width: 164px;
+  padding-top: 98px;
+}
+
+.story-section .section-heading {
+  font-size: 1.95rem;
+}
+
+.story-paragraph {
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--ink-primary);
+}
+
+/* =========================================================
+   SECTION 7: SCROLL-DRIVEN TIMELINE
+   ========================================================= */
+.timeline-section {
+  padding-top: 32px;
+  padding-bottom: 24px;
+}
+
+.timeline-track-wrapper {
+  position: relative;
+  margin: 42px auto 34px;
+  max-width: 360px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 44%;
+  width: 2px;
+  border-left: 3px dotted #3a2e31;
+  transform: translateX(-50%);
+}
+
+/* Scroll-driven 3D Pearl Bead */
+.timeline-pearl {
+  position: absolute;
+  left: -1px;
+  top: 0px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #f5eaed 45%, #d6c0c7 85%, #b89ea6 100%);
+  box-shadow:
+    0 4px 10px rgba(47, 37, 40, 0.28),
+    inset -2px -2px 5px rgba(130, 100, 110, 0.22);
+  z-index: 6;
+  transition: top 0.08s linear;
+}
+
+.timeline-items {
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  opacity: 0.45;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.timeline-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-icon {
+  display: flex;
+  justify-content: center;
+  padding-right: 18px;
+}
+
+.timeline-wool-icon {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.timeline-details {
+  text-align: left;
+  padding-left: 24px;
+}
+
+.timeline-time {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.timeline-desc {
+  font-family: var(--font-caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.timeline-footnote {
+  max-width: 330px;
+  margin: 34px auto 34px;
+  font-size: 0.98rem;
+}
+
+.vine-divider {
+  margin: 0 -24px;
+}
+
+/* =========================================================
+   SECTION 8: RECOVERY DAY
+   ========================================================= */
+.recovery-section {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.recovery-villa-art {
+  margin: 14px auto 18px;
+  max-width: 310px;
+}
+
+.recovery-datetime {
+  margin: 18px 0 14px;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.recovery-datetime .sep {
+  margin: 0 10px;
+}
+
+.recovery-address {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.recovery-note {
+  max-width: 336px;
+  margin: 0 auto 28px;
+  font-size: 0.98rem;
+}
+
+.invitation-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(47, 37, 40, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink-muted);
+}
+
+.footer-monogram {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.15em;
+  color: var(--rose-deep);
+}
+
+.footer-sub {
+  font-family: var(--font-caps);
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+}
