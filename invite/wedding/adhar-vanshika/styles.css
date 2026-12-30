@@ -1,11 +1,12 @@
 :root {
   --bg-outer: #e6e1d6;
   --bg-silk: #f7f4ec;
-  --ink-primary: #262b26;
-  --ink-muted: #5d6158;
-  --accent-sage: #4b5f4a;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-caps: 'Cinzel', 'Cormorant Garamond', serif;
+  --ink-primary: #1a1f1b;
+  --ink-muted: #3f453e;
+  --accent-sage: #2f4730;
+  --accent-gold-ink: #7d5b1e;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-caps: 'Cinzel', 'Playfair Display', serif;
 }
 
 * {
@@ -117,9 +118,9 @@ body.scroll-locked {
 
 .section-heading {
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(1.95rem, 8.5vw, 2.35rem);
-  line-height: 1.08;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7.6vw, 2.15rem);
+  line-height: 1.12;
   color: var(--ink-primary);
   letter-spacing: 0.01em;
 }
@@ -127,22 +128,24 @@ body.scroll-locked {
 .eyebrow-label {
   font-family: var(--font-caps);
   font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  color: var(--ink-muted);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold-ink);
   margin: 14px 0 18px;
 }
 
 .thin-rule {
   width: 44px;
   height: 1px;
-  background: rgba(38, 43, 38, 0.35);
+  background: rgba(26, 31, 27, 0.35);
   margin: 14px auto;
 }
 
 .italic-note {
   font-style: italic;
-  font-size: 1.05rem;
-  line-height: 1.55;
+  font-weight: 500;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
@@ -296,9 +299,9 @@ body.scroll-locked {
 
 .couple-names {
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.2rem, 10vw, 2.7rem);
-  line-height: 1.04;
+  font-weight: 700;
+  font-size: clamp(2rem, 9vw, 2.45rem);
+  line-height: 1.08;
   color: var(--ink-primary);
   display: flex;
   flex-direction: column;
@@ -306,7 +309,9 @@ body.scroll-locked {
 }
 
 .couple-names .ampersand {
-  font-size: 1.95rem;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.75rem;
   margin: 2px 0;
   color: var(--accent-sage);
 }
@@ -321,9 +326,10 @@ body.scroll-locked {
 .wedding-date {
   margin-top: 0;
   font-family: var(--font-caps);
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
-  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold-ink);
 }
 
 /* Carved 3D Double Door Leaves */
@@ -599,20 +605,21 @@ body.scroll-locked {
 }
 
 .grandparents-names {
-  max-width: 310px;
+  max-width: 320px;
   margin: 18px auto 10px;
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.45;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.48;
   color: var(--accent-sage);
 }
 
 .welcome-subtitle {
-  max-width: 280px;
+  max-width: 290px;
   margin: 10px auto 22px;
-  font-size: 1.06rem;
+  font-size: 0.98rem;
+  font-weight: 500;
   font-style: italic;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
@@ -680,15 +687,16 @@ body.scroll-locked {
 
 .countdown-num {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 6vw, 1.95rem);
-  font-weight: 500;
+  font-size: clamp(1.25rem, 5.5vw, 1.7rem);
+  font-weight: 700;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
 }
 
 .countdown-label {
   font-family: var(--font-caps);
-  font-size: clamp(0.52rem, 2.1vw, 0.62rem);
+  font-size: clamp(0.54rem, 2.1vw, 0.64rem);
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--ink-muted);
 }
@@ -707,31 +715,35 @@ body.scroll-locked {
 
 .bridge-name {
   font-family: var(--font-serif);
-  font-size: 1.95rem;
-  font-weight: 500;
-  line-height: 1.1;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--ink-primary);
 }
 
 .bridge-relation {
-  max-width: 310px;
-  font-size: 0.98rem;
-  margin-bottom: 4px;
+  max-width: 320px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-style: italic;
+  margin-bottom: 6px;
 }
 
 .bridge-amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.25rem;
-  color: var(--accent-sage);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--accent-gold-ink);
   margin: 4px 0;
 }
 
 .date-highlight {
   margin-top: 16px;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-primary);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent-sage);
 }
 
 /* =========================================================
@@ -764,32 +776,40 @@ body.scroll-locked {
 
 .venue-name {
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.75rem;
+  font-weight: 700;
+  font-size: 1.55rem;
   color: var(--ink-primary);
   margin-bottom: 6px;
 }
 
 .venue-sub {
   font-family: var(--font-caps);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   line-height: 1.7;
-  color: var(--ink-muted);
+  color: var(--accent-gold-ink);
 }
 
 .italic-date {
   font-style: italic;
-  font-size: 1.05rem;
+  font-weight: 600;
+  font-size: 1rem;
   color: var(--ink-muted);
-  margin: 22px 0 18px;
+  margin: 20px 0 18px;
 }
 
 .ceremony-schedule {
-  font-size: 1.06rem;
-  line-height: 1.85;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.9;
   color: var(--ink-primary);
   margin-bottom: 26px;
+}
+
+.ceremony-schedule strong {
+  font-weight: 700;
+  color: var(--accent-sage);
 }
 
 .action-links {
@@ -806,11 +826,12 @@ body.scroll-locked {
   gap: 8px;
   background: none;
   border: none;
-  border-bottom: 1px solid rgba(38, 43, 38, 0.28);
+  border-bottom: 1.5px solid rgba(47, 71, 48, 0.45);
   padding-bottom: 3px;
   font-family: var(--font-caps);
   font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   color: var(--ink-primary);
   text-decoration: none;
   cursor: pointer;
@@ -828,7 +849,7 @@ body.scroll-locked {
    ========================================================= */
 .dresscode-section {
   padding-top: 0;
-  padding-bottom: 48px;
+  padding-bottom: 24px;
 }
 
 .hanging-vines-curtain {
@@ -863,23 +884,25 @@ body.scroll-locked {
 
 .celebration-title {
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.5rem;
+  font-weight: 700;
+  font-size: 1.38rem;
   color: var(--ink-primary);
   margin-bottom: 4px;
 }
 
 .celebration-meta {
   font-family: var(--font-caps);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  color: var(--accent-sage);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold-ink);
   margin-bottom: 2px;
 }
 
 .celebration-time {
   font-style: italic;
-  font-size: 1.02rem;
+  font-weight: 500;
+  font-size: 0.96rem;
   color: var(--ink-muted);
 }
 
@@ -887,11 +910,38 @@ body.scroll-locked {
   margin: 24px -12px 0;
 }
 
+.section-hairline-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 168px;
+  margin: 8px auto 12px;
+}
+
+.hairline-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #c39a4e 50%, #c39a4e 100%);
+}
+
+.hairline-line:last-child {
+  background: linear-gradient(90deg, #c39a4e 0%, #c39a4e 50%, transparent 100%);
+}
+
+.hairline-diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #f3dfad 0%, #c39a4e 100%);
+  box-shadow: 0 1px 3px rgba(120, 88, 34, 0.28);
+}
+
 /* =========================================================
    SECTION 6: FLORAL ARCH — COMPLIMENTS
    ========================================================= */
 .story-section {
-  padding: 26px 14px 48px;
+  padding: 20px 14px 48px;
 }
 
 .floral-arch-wrapper {
@@ -920,22 +970,25 @@ body.scroll-locked {
 }
 
 .story-section .section-heading {
-  font-size: clamp(1.3rem, 5.2vw, 1.85rem);
-  line-height: 1.1;
+  font-size: clamp(1.18rem, 4.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .story-paragraph {
   font-style: italic;
-  font-size: clamp(0.76rem, 3vw, 0.92rem);
-  line-height: 1.5;
+  font-weight: 500;
+  font-size: clamp(0.74rem, 2.85vw, 0.88rem);
+  line-height: 1.52;
   color: var(--ink-primary);
 }
 
 .arch-signature {
   margin-top: 12px;
   font-family: var(--font-caps);
-  font-size: clamp(0.56rem, 2.2vw, 0.68rem);
-  letter-spacing: 0.2em;
+  font-size: clamp(0.58rem, 2.2vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
   color: var(--accent-sage);
 }
 
@@ -1013,8 +1066,8 @@ body.scroll-locked {
 
 .timeline-time {
   font-family: var(--font-serif);
-  font-size: 1.32rem;
-  font-weight: 500;
+  font-size: 1.18rem;
+  font-weight: 700;
   color: var(--ink-primary);
   margin-bottom: 4px;
 }
@@ -1022,7 +1075,8 @@ body.scroll-locked {
 .timeline-desc {
   font-family: var(--font-caps);
   font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -1073,15 +1127,16 @@ body.scroll-locked {
 
 .compliments-name {
   font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 500;
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-style: italic;
   color: var(--accent-sage);
 }
 
 .invitation-footer {
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid rgba(38, 43, 38, 0.12);
+  border-top: 1px solid rgba(26, 31, 27, 0.16);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1090,20 +1145,24 @@ body.scroll-locked {
 
 .footer-monogram {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  letter-spacing: 0.15em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--accent-sage);
 }
 
 .footer-sub {
   font-family: var(--font-caps);
-  font-size: 0.65rem;
-  letter-spacing: 0.28em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--accent-gold-ink);
 }
 
 .footer-credit {
   font-style: italic;
-  font-size: 0.92rem;
+  font-weight: 600;
+  font-size: 0.94rem;
   color: var(--ink-muted);
   margin-top: 2px;
 }
