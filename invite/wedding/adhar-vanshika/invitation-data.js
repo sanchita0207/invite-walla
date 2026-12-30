@@ -139,6 +139,7 @@ const weddingData = {
       location: "Mantra The Sterling, Haridwar, India",
       description: "Sehra Bandi at 6:00 PM onwards, Reception of Baraat at 7:30 PM, followed by Vidaai under the stars.",
       filename: "adhar-vanshika-wedding.ics",
+      icsFile: "adhar-vanshika-wedding.ics",
     },
     engagement: {
       uid: "adhar-vanshika-engagement-sagan-20270208@invitewalla.com",
@@ -148,6 +149,7 @@ const weddingData = {
       location: "Mantra The Sterling, Haridwar, India",
       description: "Engagement & Sagan Ceremony on 8 February 2027 from 7:00 PM onwards, followed by Haldi & Mehendi on 9 February at 11:00 AM.",
       filename: "adhar-vanshika-engagement-sagan.ics",
+      icsFile: "adhar-vanshika-engagement-sagan.ics",
     },
   },
 

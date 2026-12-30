@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//InviteWalla//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:adhar-vanshika-engagement-sagan-20270208@invitewalla.com
+DTSTAMP:20261230T191900Z
+DTSTART:20270208T133000Z
+DTEND:20270208T173000Z
+SUMMARY:Adhar & Vanshika — Engagement & Sagan Ceremony
+LOCATION:Mantra The Sterling\, Haridwar\, Uttarakhand 249402\, India
+DESCRIPTION:Engagement & Sagan Ceremony on 8 February 2027 from 7:00 PM onwards\, followed by Haldi & Mehendi on 9 February at 11:00 AM.
+END:VEVENT
+END:VCALENDAR

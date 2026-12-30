@@ -607,37 +607,23 @@
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   }
 
-  function buildGoogleCalendarUrl({ title, start, end, location, description }) {
-    const params = new URLSearchParams({
-      action: 'TEMPLATE',
-      text: title || '',
-      dates: `${start}/${end}`,
-      details: description || '',
-      location: location || '',
-      ctz: 'Asia/Kolkata',
-    });
-    return `https://calendar.google.com/calendar/render?${params.toString()}`;
-  }
-
   function downloadICS(event) {
-    const { uid, title, start, end, location, description, filename } = event;
-    const ua = navigator.userAgent || '';
-    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isInAppBrowser = /WhatsApp|Instagram|FBAN|FBAV|Line|Snapchat/i.test(ua);
-    const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua) && !isInAppBrowser;
+    const { uid, title, start, end, location, description, filename, icsFile } = event;
 
-    // Android, iOS Chrome, and in-app browsers (WhatsApp/Instagram): open Google Calendar directly
-    if (!isIOSSafari) {
-      window.open(buildGoogleCalendarUrl(event), '_blank', 'noopener,noreferrer');
+    // On HTTP(S), navigate directly to the static .ics file:
+    // - iOS (Safari, Chrome, WhatsApp, Instagram) opens the native Apple Calendar sheet.
+    // - Android opens the default Calendar app (Google, Samsung, etc.) without requiring Google Calendar.
+    if (icsFile && /^https?:$/i.test(window.location.protocol)) {
+      window.location.href = icsFile;
       return;
     }
 
-    // Native iOS Safari: trigger Apple Calendar .ics sheet via data URI (no revoked blob race)
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//InviteWalla//Wedding Invitation//EN',
       'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
       'BEGIN:VEVENT',
       `UID:${uid || `${Date.now()}@invitewalla.com`}`,
       `DTSTAMP:${toICSStamp(new Date())}`,

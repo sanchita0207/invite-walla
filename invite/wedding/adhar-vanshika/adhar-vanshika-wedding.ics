@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//InviteWalla//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:adhar-vanshika-wedding-20270209@invitewalla.com
+DTSTAMP:20261230T191900Z
+DTSTART:20270209T123000Z
+DTEND:20270209T183000Z
+SUMMARY:Adhar & Vanshika — Wedding Ceremony
+LOCATION:Mantra The Sterling\, Haridwar\, Uttarakhand 249402\, India
+DESCRIPTION:Sehra Bandi at 6:00 PM onwards\, Reception of Baraat at 7:30 PM\, followed by Vidaai under the stars.
+END:VEVENT
+END:VCALENDAR
