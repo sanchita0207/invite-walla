@@ -608,7 +608,32 @@
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   }
 
-  function downloadICS({ uid, title, start, end, location, description, filename }) {
+  function buildGoogleCalendarUrl({ title, start, end, location, description }) {
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title || '',
+      dates: `${start}/${end}`,
+      details: description || '',
+      location: location || '',
+      ctz: 'Asia/Kolkata',
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function downloadICS(event) {
+    const { uid, title, start, end, location, description, filename } = event;
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isInAppBrowser = /WhatsApp|Instagram|FBAN|FBAV|Line|Snapchat/i.test(ua);
+    const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua) && !isInAppBrowser;
+
+    // Android, iOS Chrome, and in-app browsers (WhatsApp/Instagram): open Google Calendar directly
+    if (!isIOSSafari) {
+      window.open(buildGoogleCalendarUrl(event), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    // Native iOS Safari: trigger Apple Calendar .ics sheet via data URI (no revoked blob race)
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -626,15 +651,19 @@
       'END:VCALENDAR',
     ].join('\r\n');
 
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    try {
+      window.location.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`;
+    } catch (_) {
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename || 'wedding-event.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
   }
 
   const weddingCalBtn = document.getElementById('weddingCalendarBtn');
