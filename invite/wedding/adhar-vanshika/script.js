@@ -216,11 +216,11 @@
     if (!heroSection || heroSection.classList.contains('curtains-open')) return;
     heroSection.classList.add('curtains-open');
 
-    // Act 1: outer doors swing/fade clear, revealing closed silk drapes.
-    // Act 2: after a brief beat, inner silk drapes sweep open smoothly.
-    const settleDelay = prefersReducedMotion ? 1050 : 1850;
-    setTimeout(animateInnerOpen, settleDelay);
+    // Act 1: outer doors glide cleanly off-frame (~1.63s), revealing closed silk drapes.
+    // Act 2: after a brief beat (~1.8s), inner silk drapes sweep open smoothly.
+    const settleDelay = prefersReducedMotion ? 1050 : 1750;
     setTimeout(unlockScroll, settleDelay);
+    setTimeout(animateInnerOpen, prefersReducedMotion ? 1050 : 1800);
   }
 
   if (openCurtainBtn) {

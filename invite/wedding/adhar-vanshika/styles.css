@@ -202,11 +202,7 @@ body.scroll-locked {
 }
 
 .hero-section.curtains-open .curtain-gate.is-settled {
-  position: absolute;
-  inset: 0;
-  left: 0;
-  transform: none;
-  visibility: hidden;
+  display: none;
 }
 
 /* Top Embroidered Wool Floral Garland Crown */
@@ -330,16 +326,14 @@ body.scroll-locked {
   color: var(--accent-gold-ink);
 }
 
-/* Carved 3D Double Door Leaves (self-contained perspective() for rock-solid mobile Safari/Chrome 3D) */
+/* Carved Sliding Palace Double Door Leaves (GPU-composited translate3d — rock-solid on all mobile browsers) */
 .door-panel {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50%;
   z-index: 15;
-  transform: perspective(1200px) rotateY(0deg);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   background-color: #f3efe5;
   background-image:
     url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.08'/%3E%3C/svg%3E"),
@@ -354,8 +348,7 @@ body.scroll-locked {
   box-shadow:
     inset 0 0 28px rgba(62, 61, 50, 0.14),
     inset 0 2px 0 rgba(255, 255, 255, 0.7);
-  opacity: 1;
-  transition: transform 1.65s cubic-bezier(0.32, 0.08, 0.16, 1) 0.15s;
+  transition: transform 1.45s cubic-bezier(0.65, 0, 0.35, 1) 0.18s;
   will-change: transform;
 }
 
@@ -388,7 +381,7 @@ body.scroll-locked {
   border: 1px solid rgba(196, 155, 78, 0.45);
   outline: 1px solid rgba(255, 250, 245, 0.75);
   outline-offset: -5px;
-  background: linear-gradient(180deg, rgba(255, 251, 252, 0.35) 0%, rgba(235, 219, 224, 0.22) 100%);
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.4) 0%, rgba(235, 228, 212, 0.24) 100%);
   box-shadow:
     inset 2px 2px 8px rgba(74, 71, 58, 0.12),
     inset -2px -2px 8px rgba(255, 255, 255, 0.65);
@@ -501,13 +494,13 @@ body.scroll-locked {
   left: 14px;
 }
 
-/* Open state: ornate doors swing cleanly outward all the way off-frame without fading */
+/* Open state: ornate doors glide smoothly straight apart off-frame (zero fade, zero 3D pop) */
 .hero-section.curtains-open .door-left {
-  transform: perspective(1200px) rotateY(-102deg);
+  transform: translate3d(-102%, 0, 0);
 }
 
 .hero-section.curtains-open .door-right {
-  transform: perspective(1200px) rotateY(102deg);
+  transform: translate3d(102%, 0, 0);
 }
 
 /* Monogram Seal Button */
@@ -1219,24 +1212,13 @@ html.is-desktop .calendar-only-wrap {
     animation: none;
   }
 
-  /* Gentle non-3D slide/fade on reduced motion so tap-to-open still feels smooth */
+  /* Smooth linear slide on reduced motion */
   .door-panel {
-    transform: none;
-    transition: transform 0.9s ease 0.1s, opacity 0.8s ease 0.2s;
-  }
-
-  .hero-section.curtains-open .door-left {
-    transform: translateX(-22%);
-    opacity: 0;
-  }
-
-  .hero-section.curtains-open .door-right {
-    transform: translateX(22%);
-    opacity: 0;
+    transition: transform 0.9s ease 0.1s;
   }
 
   .door-garland-top {
-    transition: opacity 0.6s ease 0.1s;
+    transition: transform 0.75s ease 0.1s;
   }
 
   .timeline-pearl,
