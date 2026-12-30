@@ -1,6 +1,10 @@
 (function () {
   const data = typeof weddingData !== 'undefined' ? weddingData : null;
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile =
+    (navigator.userAgentData && navigator.userAgentData.mobile) ||
+    /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   // Helpers
   const setText = (id, text) => {
@@ -73,10 +77,11 @@
       setText('ceremonyVenueCity', data.venue.city);
       setText('closingVenueName', data.venue.name);
       setText('closingVenueCity', data.venue.city);
+      const resolvedMapsUrl = (isMobile && data.venue.mapsUrlMobile) || data.venue.mapsUrl;
       const cMap = document.getElementById('ceremonyMapsLink');
       const vMap = document.getElementById('closingMapsLink');
-      if (cMap && data.venue.mapsUrl) cMap.href = data.venue.mapsUrl;
-      if (vMap && data.venue.mapsUrl) vMap.href = data.venue.mapsUrl;
+      if (cMap && resolvedMapsUrl) cMap.href = resolvedMapsUrl;
+      if (vMap && resolvedMapsUrl) vMap.href = resolvedMapsUrl;
     }
 
     if (data.celebrations) {
@@ -615,13 +620,23 @@
   }
 
   const weddingCalBtn = document.getElementById('weddingCalendarBtn');
-  if (weddingCalBtn && data && data.calendars && data.calendars.wedding) {
-    weddingCalBtn.addEventListener('click', () => downloadICS(data.calendars.wedding));
+  if (weddingCalBtn) {
+    if (!isMobile) {
+      weddingCalBtn.remove();
+    } else if (data && data.calendars && data.calendars.wedding) {
+      weddingCalBtn.addEventListener('click', () => downloadICS(data.calendars.wedding));
+    }
   }
 
   const engagementCalBtn = document.getElementById('engagementCalendarBtn');
-  if (engagementCalBtn && data && data.calendars && data.calendars.engagement) {
-    engagementCalBtn.addEventListener('click', () => downloadICS(data.calendars.engagement));
+  if (engagementCalBtn) {
+    if (!isMobile) {
+      const wrap = engagementCalBtn.closest('.action-links');
+      if (wrap) wrap.remove();
+      else engagementCalBtn.remove();
+    } else if (data && data.calendars && data.calendars.engagement) {
+      engagementCalBtn.addEventListener('click', () => downloadICS(data.calendars.engagement));
+    }
   }
 
   // =========================================================
