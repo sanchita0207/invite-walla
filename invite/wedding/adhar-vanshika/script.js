@@ -16,12 +16,11 @@
 
   let isMobile = detectMobile();
   function updateMapsLinks() {
-    if (!data || !data.venue) return;
-    const resolvedMapsUrl = (isMobile && data.venue.mapsUrlMobile) || data.venue.mapsUrl;
+    if (!data || !data.venue || !data.venue.mapsUrl) return;
     const cMap = document.getElementById('ceremonyMapsLink');
     const vMap = document.getElementById('closingMapsLink');
-    if (cMap && resolvedMapsUrl) cMap.href = resolvedMapsUrl;
-    if (vMap && resolvedMapsUrl) vMap.href = resolvedMapsUrl;
+    if (cMap) cMap.href = data.venue.mapsUrl;
+    if (vMap) vMap.href = data.venue.mapsUrl;
   }
   function syncPlatformClass() {
     isMobile = detectMobile();

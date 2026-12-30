@@ -52,8 +52,7 @@ const weddingData = {
     city: "HARIDWAR",
     fullAddress: "Mantra The Sterling, Haridwar",
     country: "India",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sterling+Mantra+Haridwar,+Haridwar,+Uttarakhand+249402",
-    mapsUrlMobile: "https://maps.app.goo.gl/GwDksorJczyY6oyg7",
+    mapsUrl: "https://www.google.com/maps/place/Sterling+Mantra+Haridwar/@29.9183931,78.0645212,19z/data=!4m10!3m9!1s0x39094936c7f2f7bd:0xa91c51bc42c07ec4!5m3!1s2027-04-01!4m1!1i2!8m2!3d29.9183931!4d78.0651649!16s%2Fg%2F11h10zq1hx",
   },
 
   /* ── Pre-Wedding Celebrations (Section 5) ────────────────── */
