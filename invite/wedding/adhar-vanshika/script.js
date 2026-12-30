@@ -192,8 +192,8 @@
       return;
     }
 
-    // Wait for curtain-panel (2.8s) + valance (2.65s) animations to finish before settling
-    setTimeout(unlockScroll, 2900);
+    // Wait for 3D door swing (2.4s + 0.25s delay = 2.65s) to finish before settling
+    setTimeout(unlockScroll, 2750);
   }
 
   if (openCurtainBtn) {

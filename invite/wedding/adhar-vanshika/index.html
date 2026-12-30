@@ -67,50 +67,127 @@
     <section class="section hero-section" id="heroSection">
       <div class="lace-trim-top" aria-hidden="true"></div>
 
-      <!-- Full-Screen Gate Curtain Overlay (locks scroll until opened) -->
-      <div class="curtain-gate" id="curtainGate">
-        <div class="curtain-valance" aria-hidden="true">
-          <div class="valance-swag"></div>
-          <div class="valance-swag valance-swag-center"></div>
-          <div class="valance-swag"></div>
+      <!-- Full-Screen Ornate Double-Door Gate (locks scroll until opened) -->
+      <div class="curtain-gate door-gate" id="curtainGate">
+        <!-- Warm light bloom shining through the parting center seam -->
+        <div class="door-seam-glow" aria-hidden="true"></div>
+
+        <!-- Top Embroidered Floral Garland Crown (reuses existing wool artwork) -->
+        <div class="door-garland-top" aria-hidden="true">
+          <img src="assets/ceremony-garland.png" alt="" width="860" height="270" class="wool-asset" />
         </div>
 
-        <div class="curtain-panel curtain-left" aria-hidden="true">
-          <div class="curtain-pleats"></div>
-          <div class="pearl-edge pearl-edge-right"></div>
-          <div class="pearl-edge-bottom"></div>
-        </div>
-        <div class="curtain-panel curtain-right" aria-hidden="true">
-          <div class="curtain-pleats"></div>
-          <div class="pearl-edge pearl-edge-left"></div>
-          <div class="pearl-edge-bottom"></div>
+        <!-- Left Carved Palace Door Leaf -->
+        <div class="door-panel door-left" aria-hidden="true">
+          <div class="door-frame">
+            <div class="door-panel-arch">
+              <div class="door-jali"></div>
+            </div>
+            <div class="door-panel-mid">
+              <span class="door-stud door-stud-tl"></span>
+              <span class="door-stud door-stud-tr"></span>
+              <span class="door-stud door-stud-bl"></span>
+              <span class="door-stud door-stud-br"></span>
+            </div>
+            <div class="door-panel-lower">
+              <span class="door-stud door-stud-tl"></span>
+              <span class="door-stud door-stud-tr"></span>
+              <span class="door-stud door-stud-bl"></span>
+              <span class="door-stud door-stud-br"></span>
+            </div>
+          </div>
+          <div class="door-astragal door-astragal-right"></div>
+          <svg class="door-knocker door-knocker-left" viewBox="0 0 44 68" width="32" height="50">
+            <circle cx="22" cy="19" r="14" fill="url(#doorGoldGrad)" stroke="#8c692d" stroke-width="1" />
+            <circle cx="22" cy="19" r="9.5" fill="none" stroke="#fff3cf" stroke-width="0.9" stroke-dasharray="2.4 2" />
+            <circle cx="22" cy="19" r="4.2" fill="#f7e6bd" stroke="#8c692d" stroke-width="0.9" />
+            <circle cx="22" cy="40" r="15" fill="none" stroke="url(#doorGoldVert)" stroke-width="4.5" />
+            <circle cx="22" cy="40" r="15" fill="none" stroke="#fff4d4" stroke-width="0.9" opacity="0.7" />
+          </svg>
         </div>
 
-        <!-- Gate Handle: Embroidered Monogram Crest Trigger -->
+        <!-- Right Carved Palace Door Leaf -->
+        <div class="door-panel door-right" aria-hidden="true">
+          <div class="door-frame">
+            <div class="door-panel-arch">
+              <div class="door-jali"></div>
+            </div>
+            <div class="door-panel-mid">
+              <span class="door-stud door-stud-tl"></span>
+              <span class="door-stud door-stud-tr"></span>
+              <span class="door-stud door-stud-bl"></span>
+              <span class="door-stud door-stud-br"></span>
+            </div>
+            <div class="door-panel-lower">
+              <span class="door-stud door-stud-tl"></span>
+              <span class="door-stud door-stud-tr"></span>
+              <span class="door-stud door-stud-bl"></span>
+              <span class="door-stud door-stud-br"></span>
+            </div>
+          </div>
+          <div class="door-astragal door-astragal-left"></div>
+          <svg class="door-knocker door-knocker-right" viewBox="0 0 44 68" width="32" height="50">
+            <circle cx="22" cy="19" r="14" fill="url(#doorGoldGrad)" stroke="#8c692d" stroke-width="1" />
+            <circle cx="22" cy="19" r="9.5" fill="none" stroke="#fff3cf" stroke-width="0.9" stroke-dasharray="2.4 2" />
+            <circle cx="22" cy="19" r="4.2" fill="#f7e6bd" stroke="#8c692d" stroke-width="0.9" />
+            <circle cx="22" cy="40" r="15" fill="none" stroke="url(#doorGoldVert)" stroke-width="4.5" />
+            <circle cx="22" cy="40" r="15" fill="none" stroke="#fff4d4" stroke-width="0.9" opacity="0.7" />
+          </svg>
+        </div>
+
+        <!-- Gate Handle: Heirloom Pearl & Antique-Gold Monogram Seal -->
         <button class="monogram-crest" id="openCurtainBtn" type="button" aria-label="Open wedding invitation">
-          <svg class="crest-svg" viewBox="0 0 180 230" width="168" height="214" aria-hidden="true">
+          <svg class="crest-svg" viewBox="0 0 210 210" width="176" height="176" aria-hidden="true">
             <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#d8be86" />
-                <stop offset="50%" stop-color="#b49253" />
-                <stop offset="100%" stop-color="#e3cb96" />
+              <linearGradient id="doorGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3dfae" />
+                <stop offset="40%" stop-color="#c39a4e" />
+                <stop offset="75%" stop-color="#9e7632" />
+                <stop offset="100%" stop-color="#e8cf95" />
               </linearGradient>
-              <filter id="crestShadow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3b282b" flood-opacity="0.25" />
+              <linearGradient id="doorGoldVert" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f5e2b5" />
+                <stop offset="50%" stop-color="#b88d42" />
+                <stop offset="100%" stop-color="#e8cf95" />
+              </linearGradient>
+              <radialGradient id="doorSealBg" cx="38%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#fffbfc" />
+                <stop offset="65%" stop-color="#f5eaee" />
+                <stop offset="100%" stop-color="#e2d0d6" />
+              </radialGradient>
+              <radialGradient id="doorPearl" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="58%" stop-color="#f4e8ec" />
+                <stop offset="100%" stop-color="#c4afb6" />
+              </radialGradient>
+              <filter id="doorSealShadow" x="-22%" y="-22%" width="144%" height="144%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#3c262b" flood-opacity="0.28" />
               </filter>
             </defs>
-            <path d="M90,10 C105,10 112,24 128,24 C146,24 156,36 156,54 C156,70 168,78 168,96 C168,114 156,124 156,142 C156,162 166,174 154,192 C142,208 122,204 108,214 C96,222 84,222 72,214 C58,204 38,208 26,192 C14,174 24,162 24,142 C24,124 12,114 12,96 C12,78 24,70 24,54 C24,36 34,24 52,24 C68,24 75,10 90,10 Z"
-                  fill="#f8eff1" stroke="#e4d2d6" stroke-width="2" filter="url(#crestShadow)" />
-            <path d="M90,22 C102,22 108,33 122,33 C136,33 144,43 144,58 C144,72 154,80 154,96 C154,112 144,120 144,138 C144,154 152,166 142,180 C132,193 116,190 104,199 C94,206 86,206 76,199 C64,190 48,193 38,180 C28,166 36,154 36,138 C36,120 26,112 26,96 C26,80 36,72 36,58 C36,43 44,33 58,33 C72,33 78,22 90,22 Z"
-                  fill="none" stroke="url(#goldGrad)" stroke-width="2.2" />
-            <circle cx="90" cy="22" r="3.2" fill="#fffafc" stroke="#d5c2c6" stroke-width="0.8" />
-            <circle cx="82" cy="25" r="2.4" fill="#fffafc" stroke="#d5c2c6" stroke-width="0.8" />
-            <circle cx="98" cy="25" r="2.4" fill="#fffafc" stroke="#d5c2c6" stroke-width="0.8" />
-            <circle cx="90" cy="204" r="3.2" fill="#fffafc" stroke="#d5c2c6" stroke-width="0.8" />
-            <circle cx="82" cy="201" r="2.4" fill="#fffafc" stroke="#d5c2c6" stroke-width="0.8" />
-            <circle cx="98" cy="201" r="2.4" fill="#fffafc" stroke="#d5c2c6" stroke-width="0.8" />
-            <text id="crestMonogram" x="90" y="124" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="44" font-weight="500" fill="url(#goldGrad)" letter-spacing="2">A&amp;V</text>
-            <text x="90" y="156" text-anchor="middle" font-family="'Cinzel', serif" font-size="8.5" fill="#8b7377" letter-spacing="2.4">TAP TO OPEN</text>
+
+            <!-- Soft outer halo disc -->
+            <circle cx="105" cy="105" r="88" fill="url(#doorSealBg)" stroke="#dfd0d5" stroke-width="1.5" filter="url(#doorSealShadow)" />
+            <!-- Outer brushed-gold bezel ring -->
+            <circle cx="105" cy="105" r="78" fill="none" stroke="url(#doorGoldGrad)" stroke-width="2.4" />
+            <!-- Delicate pearl ring accents (top, bottom, sides, diagonals) -->
+            <circle cx="105" cy="19" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
+            <circle cx="105" cy="191" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
+            <circle cx="19" cy="105" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
+            <circle cx="191" cy="105" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
+            <circle cx="44" cy="44" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
+            <circle cx="166" cy="44" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
+            <circle cx="44" cy="166" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
+            <circle cx="166" cy="166" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
+            <!-- Fine inner stitched circle -->
+            <circle cx="105" cy="105" r="70" fill="none" stroke="url(#doorGoldGrad)" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.85" />
+            <!-- Monogram -->
+            <text id="crestMonogram" x="105" y="108" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="48" font-weight="500" fill="url(#doorGoldGrad)" letter-spacing="2">A&amp;V</text>
+            <!-- Diamond divider -->
+            <line x1="72" y1="123" x2="99" y2="123" stroke="#c39a4e" stroke-width="0.9" opacity="0.7" />
+            <polygon points="105,119.5 108.5,123 105,126.5 101.5,123" fill="url(#doorGoldGrad)" />
+            <line x1="111" y1="123" x2="138" y2="123" stroke="#c39a4e" stroke-width="0.9" opacity="0.7" />
+            <!-- Prompt -->
+            <text x="105" y="143" text-anchor="middle" font-family="'Cinzel', serif" font-size="8.2" fill="#7c6369" letter-spacing="2.4">TAP TO OPEN</text>
           </svg>
         </button>
       </div>
