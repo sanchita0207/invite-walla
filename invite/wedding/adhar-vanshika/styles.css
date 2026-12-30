@@ -1,9 +1,9 @@
 :root {
-  --bg-outer: #e9dfe2;
-  --bg-silk: #f6edf0;
-  --ink-primary: #2f2528;
-  --ink-muted: #6c5b60;
-  --rose-deep: #985560;
+  --bg-outer: #e6e1d6;
+  --bg-silk: #f7f4ec;
+  --ink-primary: #262b26;
+  --ink-muted: #5d6158;
+  --accent-sage: #4b5f4a;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-caps: 'Cinzel', 'Cormorant Garamond', serif;
 }
@@ -22,7 +22,7 @@ html {
 body {
   font-family: var(--font-serif);
   color: var(--ink-primary);
-  background: radial-gradient(circle at top, #f0e6e9 0%, #dfd2d6 100%);
+  background: radial-gradient(circle at top, #efece3 0%, #dbd6c8 100%);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -44,8 +44,8 @@ body.scroll-locked {
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(152, 85, 96, 0.015) 0px,
-      rgba(152, 85, 96, 0.015) 1px,
+      rgba(75, 95, 74, 0.015) 0px,
+      rgba(75, 95, 74, 0.015) 1px,
       transparent 1px,
       transparent 3px
     ),
@@ -56,8 +56,8 @@ body.scroll-locked {
       transparent 1px,
       transparent 3px
     ),
-    linear-gradient(180deg, #f8f0f2 0%, #f5ebee 50%, #f7eff1 100%);
-  box-shadow: 0 24px 64px rgba(47, 37, 40, 0.18);
+    linear-gradient(180deg, #faf7f1 0%, #f5f1e8 50%, #f8f5ee 100%);
+  box-shadow: 0 24px 64px rgba(38, 43, 38, 0.18);
   position: relative;
   overflow-x: clip;
 }
@@ -72,7 +72,7 @@ body.scroll-locked {
   height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(65, 54, 57, 0.55);
+  background: rgba(44, 52, 44, 0.55);
   backdrop-filter: blur(8px);
   color: #fff;
   display: flex;
@@ -84,7 +84,7 @@ body.scroll-locked {
 
 .floating-audio-btn:hover {
   transform: scale(1.06);
-  background: rgba(65, 54, 57, 0.75);
+  background: rgba(44, 52, 44, 0.75);
 }
 
 .floating-audio-btn .sound-wave {
@@ -135,7 +135,7 @@ body.scroll-locked {
 .thin-rule {
   width: 44px;
   height: 1px;
-  background: rgba(47, 37, 40, 0.35);
+  background: rgba(38, 43, 38, 0.35);
   margin: 14px auto;
 }
 
@@ -166,13 +166,13 @@ body.scroll-locked {
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  background: linear-gradient(180deg, #efe4e7 0%, #f7eff1 55%, #f6edf0 100%);
+  background: linear-gradient(180deg, #efeae0 0%, #f8f5ee 55%, #f7f4ec 100%);
 }
 
 .lace-trim-top {
   height: 18px;
   width: 100%;
-  background-image: radial-gradient(circle at 10px 0px, transparent 6px, #e8d9dd 6.5px, #e8d9dd 9px, transparent 9.5px);
+  background-image: radial-gradient(circle at 10px 0px, transparent 6px, #e4dfd2 6.5px, #e4dfd2 9px, transparent 9.5px);
   background-size: 20px 18px;
   z-index: 25;
 }
@@ -207,32 +207,6 @@ body.scroll-locked {
   visibility: hidden;
 }
 
-/* Warm golden light shining down the parting door seam */
-.door-seam-glow {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 44%;
-  transform: translateX(-50%) scaleX(0.2);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 246, 224, 0.72) 50%,
-    transparent 100%
-  );
-  opacity: 0;
-  z-index: 12;
-  pointer-events: none;
-  transition: opacity 0.55s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-section.curtains-open .door-seam-glow {
-  opacity: 1;
-  transform: translateX(-50%) scaleX(2.4);
-  transition: opacity 0.45s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 2.1s;
-}
-
 /* Top Embroidered Wool Floral Garland Crown */
 .door-garland-top {
   position: absolute;
@@ -257,7 +231,7 @@ body.scroll-locked {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 44%, #fffafc 0%, #f7eef1 62%, #eedee3 100%);
+  background: radial-gradient(ellipse at 50% 44%, #fffdf8 0%, #f8f5ee 62%, #ebe6da 100%);
   --inner-open: 0;
 }
 
@@ -334,7 +308,7 @@ body.scroll-locked {
 .couple-names .ampersand {
   font-size: 1.95rem;
   margin: 2px 0;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
 }
 
 .hero-date-rule {
@@ -361,19 +335,19 @@ body.scroll-locked {
   z-index: 15;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  background-color: #f3e8ec;
+  background-color: #f3efe5;
   background-image:
     url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.08'/%3E%3C/svg%3E"),
     repeating-linear-gradient(
       90deg,
-      rgba(156, 120, 128, 0.03) 0px,
-      rgba(156, 120, 128, 0.03) 1px,
+      rgba(128, 120, 102, 0.03) 0px,
+      rgba(128, 120, 102, 0.03) 1px,
       transparent 1px,
       transparent 10px
     ),
-    linear-gradient(180deg, #f8f0f2 0%, #f1e3e8 48%, #e9d9df 100%);
+    linear-gradient(180deg, #faf7f1 0%, #f1ece0 48%, #e5dfd0 100%);
   box-shadow:
-    inset 0 0 28px rgba(105, 76, 84, 0.14),
+    inset 0 0 28px rgba(62, 61, 50, 0.14),
     inset 0 2px 0 rgba(255, 255, 255, 0.7);
   opacity: 1;
   transition: transform 2.4s cubic-bezier(0.32, 0.08, 0.16, 1) 0.25s, opacity 0.85s ease 1.85s;
@@ -385,8 +359,8 @@ body.scroll-locked {
   transform-origin: left center;
   border-right: 1px solid rgba(158, 118, 52, 0.45);
   box-shadow:
-    inset -12px 0 24px rgba(108, 78, 86, 0.12),
-    inset 0 0 28px rgba(105, 76, 84, 0.1);
+    inset -12px 0 24px rgba(64, 62, 52, 0.12),
+    inset 0 0 28px rgba(62, 61, 50, 0.1);
 }
 
 .door-right {
@@ -394,8 +368,8 @@ body.scroll-locked {
   transform-origin: right center;
   border-left: 1px solid rgba(158, 118, 52, 0.45);
   box-shadow:
-    inset 12px 0 24px rgba(108, 78, 86, 0.12),
-    inset 0 0 28px rgba(105, 76, 84, 0.1);
+    inset 12px 0 24px rgba(64, 62, 52, 0.12),
+    inset 0 0 28px rgba(62, 61, 50, 0.1);
 }
 
 /* Inner carved frame housing the arch & wainscoting panels */
@@ -411,7 +385,7 @@ body.scroll-locked {
   outline-offset: -5px;
   background: linear-gradient(180deg, rgba(255, 251, 252, 0.35) 0%, rgba(235, 219, 224, 0.22) 100%);
   box-shadow:
-    inset 2px 2px 8px rgba(120, 88, 96, 0.12),
+    inset 2px 2px 8px rgba(74, 71, 58, 0.12),
     inset -2px -2px 8px rgba(255, 255, 255, 0.65);
 }
 
@@ -429,11 +403,11 @@ body.scroll-locked {
   flex: 1.55;
   border-radius: 999px 999px 8px 8px;
   border: 1.5px solid rgba(194, 153, 74, 0.72);
-  background: linear-gradient(180deg, #fcf7f8 0%, #f1e4e8 60%, #ead8de 100%);
+  background: linear-gradient(180deg, #fcfaf5 0%, #f2ede2 60%, #e7e1d4 100%);
   box-shadow:
-    inset 0 0 0 4px #f6edf0,
+    inset 0 0 0 4px #f7f4ec,
     inset 0 0 0 5px rgba(194, 153, 74, 0.35),
-    inset 0 6px 16px rgba(110, 78, 86, 0.16);
+    inset 0 6px 16px rgba(66, 64, 52, 0.16);
   overflow: hidden;
 }
 
@@ -442,7 +416,7 @@ body.scroll-locked {
   inset: 10px;
   border-radius: inherit;
   opacity: 0.45;
-  background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 2 L26 14 L14 26 L2 14 Z' fill='none' stroke='%23c39a4e' stroke-width='0.9'/%3E%3Ccircle cx='14' cy='14' r='2.2' fill='none' stroke='%23a86d78' stroke-width='0.8'/%3E%3Ccircle cx='14' cy='2' r='1.1' fill='%23c39a4e'/%3E%3Ccircle cx='26' cy='14' r='1.1' fill='%23c39a4e'/%3E%3Ccircle cx='14' cy='26' r='1.1' fill='%23c39a4e'/%3E%3Ccircle cx='2' cy='14' r='1.1' fill='%23c39a4e'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 2 L26 14 L14 26 L2 14 Z' fill='none' stroke='%23c39a4e' stroke-width='0.9'/%3E%3Ccircle cx='14' cy='14' r='2.2' fill='none' stroke='%235c7059' stroke-width='0.8'/%3E%3Ccircle cx='14' cy='2' r='1.1' fill='%23c39a4e'/%3E%3Ccircle cx='26' cy='14' r='1.1' fill='%23c39a4e'/%3E%3Ccircle cx='14' cy='26' r='1.1' fill='%23c39a4e'/%3E%3Ccircle cx='2' cy='14' r='1.1' fill='%23c39a4e'/%3E%3C/svg%3E");
   background-size: 28px 28px;
 }
 
@@ -452,11 +426,11 @@ body.scroll-locked {
   position: relative;
   border: 1.5px solid rgba(194, 153, 74, 0.62);
   border-radius: 4px;
-  background: linear-gradient(180deg, #faf2f4 0%, #efdfe5 100%);
+  background: linear-gradient(180deg, #fbf9f3 0%, #eee9dd 100%);
   box-shadow:
-    inset 0 0 0 4px #f5ebee,
+    inset 0 0 0 4px #f5f1e8,
     inset 0 0 0 5px rgba(194, 153, 74, 0.28),
-    inset 0 4px 12px rgba(112, 82, 90, 0.14);
+    inset 0 4px 12px rgba(68, 66, 54, 0.14);
 }
 
 .door-panel-mid {
@@ -473,8 +447,8 @@ body.scroll-locked {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f1e3e8 60%, #bfa8b0 100%);
-  box-shadow: 0 1px 2px rgba(72, 50, 56, 0.28);
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f1ece0 60%, #b2ab9a 100%);
+  box-shadow: 0 1px 2px rgba(46, 48, 40, 0.28);
 }
 
 .door-stud-tl { top: 8px; left: 8px; }
@@ -510,7 +484,7 @@ body.scroll-locked {
   position: absolute;
   top: 70%;
   transform: translateY(-50%);
-  filter: drop-shadow(0 3px 5px rgba(60, 38, 42, 0.28));
+  filter: drop-shadow(0 3px 5px rgba(42, 42, 34, 0.28));
   pointer-events: none;
 }
 
@@ -571,7 +545,7 @@ body.scroll-locked {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 6px 14px rgba(72, 50, 56, 0.14));
+  filter: drop-shadow(0 6px 14px rgba(46, 48, 40, 0.14));
 }
 
 .chateau-container {
@@ -630,7 +604,7 @@ body.scroll-locked {
   font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
 }
 
 .welcome-subtitle {
@@ -683,12 +657,12 @@ body.scroll-locked {
   width: clamp(58px, 18vw, 78px);
   height: clamp(58px, 18vw, 78px);
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fcf8f9 0%, #efe1e5 70%, #dfd0d5 100%);
+  background: radial-gradient(circle at 32% 28%, #fcfaf5 0%, #f0ebe0 70%, #dcd6c7 100%);
   border: 4px dotted #ffffff;
-  outline: 2px solid #c7b1b7;
+  outline: 2px solid #c2bbab;
   box-shadow:
-    inset 0 2px 6px rgba(130, 100, 108, 0.2),
-    0 6px 16px rgba(80, 58, 64, 0.16);
+    inset 0 2px 6px rgba(86, 84, 70, 0.2),
+    0 6px 16px rgba(48, 50, 42, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -749,7 +723,7 @@ body.scroll-locked {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.25rem;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
   margin: 4px 0;
 }
 
@@ -770,13 +744,13 @@ body.scroll-locked {
 .lace-card {
   position: relative;
   background: linear-gradient(180deg, rgba(250, 244, 246, 0.94) 0%, rgba(244, 234, 237, 0.94) 100%);
-  border: 2px solid #cbb7bc;
+  border: 2px solid #c8c1b1;
   padding: 112px 24px 48px;
   box-shadow:
-    inset 0 0 0 6px #f7eff1,
-    inset 0 0 0 7.5px #d7c4c9,
-    0 14px 34px rgba(72, 52, 58, 0.1);
-  outline: 5px dotted #e7d8dc;
+    inset 0 0 0 6px #f8f5ee,
+    inset 0 0 0 7.5px #d5cebe,
+    0 14px 34px rgba(46, 48, 40, 0.1);
+  outline: 5px dotted #e7e2d5;
   outline-offset: 4px;
 }
 
@@ -832,7 +806,7 @@ body.scroll-locked {
   gap: 8px;
   background: none;
   border: none;
-  border-bottom: 1px solid rgba(47, 37, 40, 0.28);
+  border-bottom: 1px solid rgba(38, 43, 38, 0.28);
   padding-bottom: 3px;
   font-family: var(--font-caps);
   font-size: 0.72rem;
@@ -845,8 +819,8 @@ body.scroll-locked {
 
 .action-link:hover,
 .action-link:focus-visible {
-  color: var(--rose-deep);
-  border-color: var(--rose-deep);
+  color: var(--accent-sage);
+  border-color: var(--accent-sage);
 }
 
 /* =========================================================
@@ -879,7 +853,7 @@ body.scroll-locked {
 
 .celebration-card {
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(152, 85, 96, 0.18);
+  border-bottom: 1px solid rgba(75, 95, 74, 0.18);
 }
 
 .celebration-card:last-child {
@@ -899,7 +873,7 @@ body.scroll-locked {
   font-family: var(--font-caps);
   font-size: 0.68rem;
   letter-spacing: 0.16em;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
   margin-bottom: 2px;
 }
 
@@ -962,7 +936,7 @@ body.scroll-locked {
   font-family: var(--font-caps);
   font-size: clamp(0.56rem, 2.2vw, 0.68rem);
   letter-spacing: 0.2em;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
 }
 
 /* =========================================================
@@ -985,7 +959,7 @@ body.scroll-locked {
   bottom: 10px;
   left: 44%;
   width: 2px;
-  border-left: 3px dotted #3a2e31;
+  border-left: 3px dotted #434941;
   transform: translateX(-50%);
 }
 
@@ -998,10 +972,10 @@ body.scroll-locked {
   height: 22px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #f5eaed 45%, #d6c0c7 85%, #b89ea6 100%);
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #f5f1e8 45%, #cdc6b5 85%, #a9a292 100%);
   box-shadow:
-    0 4px 10px rgba(47, 37, 40, 0.28),
-    inset -2px -2px 5px rgba(130, 100, 110, 0.22);
+    0 4px 10px rgba(38, 43, 38, 0.28),
+    inset -2px -2px 5px rgba(86, 84, 70, 0.22);
   z-index: 6;
   transition: top 0.08s linear;
 }
@@ -1101,13 +1075,13 @@ body.scroll-locked {
   font-family: var(--font-serif);
   font-size: 1.65rem;
   font-weight: 500;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
 }
 
 .invitation-footer {
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid rgba(47, 37, 40, 0.12);
+  border-top: 1px solid rgba(38, 43, 38, 0.12);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1118,7 +1092,7 @@ body.scroll-locked {
   font-family: var(--font-serif);
   font-size: 1.45rem;
   letter-spacing: 0.15em;
-  color: var(--rose-deep);
+  color: var(--accent-sage);
 }
 
 .footer-sub {
@@ -1154,7 +1128,6 @@ body.scroll-locked {
 
   .door-panel,
   .door-garland-top,
-  .door-seam-glow,
   .monogram-crest,
   .timeline-pearl,
   .timeline-item {

@@ -69,9 +69,6 @@
 
       <!-- Full-Screen Ornate Double-Door Gate (locks scroll until opened) -->
       <div class="curtain-gate door-gate" id="curtainGate">
-        <!-- Warm light bloom shining through the parting center seam -->
-        <div class="door-seam-glow" aria-hidden="true"></div>
-
         <!-- Top Embroidered Floral Garland Crown (reuses existing wool artwork) -->
         <div class="door-garland-top" aria-hidden="true">
           <img src="assets/ceremony-garland.png" alt="" width="860" height="270" class="wool-asset" />
@@ -151,33 +148,33 @@
                 <stop offset="100%" stop-color="#e8cf95" />
               </linearGradient>
               <radialGradient id="doorSealBg" cx="38%" cy="30%" r="72%">
-                <stop offset="0%" stop-color="#fffbfc" />
-                <stop offset="65%" stop-color="#f5eaee" />
-                <stop offset="100%" stop-color="#e2d0d6" />
+                <stop offset="0%" stop-color="#fffdf8" />
+                <stop offset="65%" stop-color="#f5f1e7" />
+                <stop offset="100%" stop-color="#dfd9ca" />
               </radialGradient>
               <radialGradient id="doorPearl" cx="32%" cy="28%" r="72%">
                 <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="58%" stop-color="#f4e8ec" />
-                <stop offset="100%" stop-color="#c4afb6" />
+                <stop offset="58%" stop-color="#f3efe5" />
+                <stop offset="100%" stop-color="#b7b0a0" />
               </radialGradient>
               <filter id="doorSealShadow" x="-22%" y="-22%" width="144%" height="144%">
-                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#3c262b" flood-opacity="0.28" />
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2b2e27" flood-opacity="0.28" />
               </filter>
             </defs>
 
             <!-- Soft outer halo disc -->
-            <circle cx="105" cy="105" r="88" fill="url(#doorSealBg)" stroke="#dfd0d5" stroke-width="1.5" filter="url(#doorSealShadow)" />
+            <circle cx="105" cy="105" r="88" fill="url(#doorSealBg)" stroke="#dcd6c7" stroke-width="1.5" filter="url(#doorSealShadow)" />
             <!-- Outer brushed-gold bezel ring -->
             <circle cx="105" cy="105" r="78" fill="none" stroke="url(#doorGoldGrad)" stroke-width="2.4" />
             <!-- Delicate pearl ring accents (top, bottom, sides, diagonals) -->
-            <circle cx="105" cy="19" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
-            <circle cx="105" cy="191" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
-            <circle cx="19" cy="105" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
-            <circle cx="191" cy="105" r="3.6" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.6" />
-            <circle cx="44" cy="44" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
-            <circle cx="166" cy="44" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
-            <circle cx="44" cy="166" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
-            <circle cx="166" cy="166" r="2.8" fill="url(#doorPearl)" stroke="#bba6ad" stroke-width="0.5" />
+            <circle cx="105" cy="19" r="3.6" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.6" />
+            <circle cx="105" cy="191" r="3.6" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.6" />
+            <circle cx="19" cy="105" r="3.6" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.6" />
+            <circle cx="191" cy="105" r="3.6" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.6" />
+            <circle cx="44" cy="44" r="2.8" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.5" />
+            <circle cx="166" cy="44" r="2.8" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.5" />
+            <circle cx="44" cy="166" r="2.8" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.5" />
+            <circle cx="166" cy="166" r="2.8" fill="url(#doorPearl)" stroke="#b0a999" stroke-width="0.5" />
             <!-- Fine inner stitched circle -->
             <circle cx="105" cy="105" r="70" fill="none" stroke="url(#doorGoldGrad)" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.85" />
             <!-- Monogram -->
@@ -187,7 +184,7 @@
             <polygon points="105,119.5 108.5,123 105,126.5 101.5,123" fill="url(#doorGoldGrad)" />
             <line x1="111" y1="123" x2="138" y2="123" stroke="#c39a4e" stroke-width="0.9" opacity="0.7" />
             <!-- Prompt -->
-            <text x="105" y="143" text-anchor="middle" font-family="'Cinzel', serif" font-size="8.2" fill="#7c6369" letter-spacing="2.4">TAP TO OPEN</text>
+            <text x="105" y="143" text-anchor="middle" font-family="'Cinzel', serif" font-size="8.2" fill="#5f6258" letter-spacing="2.4">TAP TO OPEN</text>
           </svg>
         </button>
       </div>
@@ -207,26 +204,26 @@
         <svg class="inner-curtain-svg" id="innerCurtainSvg" viewBox="0 0 430 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
           <defs>
             <linearGradient id="silkBaseGradL" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#c9acb5" />
-              <stop offset="18%" stop-color="#f2e4e9" />
-              <stop offset="38%" stop-color="#cfb4bc" />
-              <stop offset="58%" stop-color="#fcf4f6" />
-              <stop offset="78%" stop-color="#d8bfc7" />
-              <stop offset="100%" stop-color="#ebd7de" />
+              <stop offset="0%" stop-color="#c4bdae" />
+              <stop offset="18%" stop-color="#f4f0e6" />
+              <stop offset="38%" stop-color="#ccc5b6" />
+              <stop offset="58%" stop-color="#fcfaf4" />
+              <stop offset="78%" stop-color="#d4cdbe" />
+              <stop offset="100%" stop-color="#eae4d6" />
             </linearGradient>
             <linearGradient id="silkBaseGradR" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#c9acb5" />
-              <stop offset="18%" stop-color="#f2e4e9" />
-              <stop offset="38%" stop-color="#cfb4bc" />
-              <stop offset="58%" stop-color="#fcf4f6" />
-              <stop offset="78%" stop-color="#d8bfc7" />
-              <stop offset="100%" stop-color="#ebd7de" />
+              <stop offset="0%" stop-color="#c4bdae" />
+              <stop offset="18%" stop-color="#f4f0e6" />
+              <stop offset="38%" stop-color="#ccc5b6" />
+              <stop offset="58%" stop-color="#fcfaf4" />
+              <stop offset="78%" stop-color="#d4cdbe" />
+              <stop offset="100%" stop-color="#eae4d6" />
             </linearGradient>
             <linearGradient id="silkSheen" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#9e7a84" stop-opacity="0.22" />
+              <stop offset="0%" stop-color="#7c7a6b" stop-opacity="0.22" />
               <stop offset="28%" stop-color="#ffffff" stop-opacity="0.16" />
-              <stop offset="62%" stop-color="#c7a3ae" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#8b6973" stop-opacity="0.2" />
+              <stop offset="62%" stop-color="#bcb4a3" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#6c6d60" stop-opacity="0.2" />
             </linearGradient>
             <linearGradient id="drapeGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#f3dfad" />
@@ -236,11 +233,11 @@
             </linearGradient>
             <radialGradient id="curtainPearl" cx="32%" cy="28%" r="72%">
               <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="55%" stop-color="#f6ecef" />
-              <stop offset="100%" stop-color="#b99fa7" />
+              <stop offset="55%" stop-color="#f6f2e9" />
+              <stop offset="100%" stop-color="#aba494" />
             </radialGradient>
             <filter id="drapeDrop" x="-12%" y="-6%" width="124%" height="114%">
-              <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#4d3239" flood-opacity="0.2" />
+              <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#36382f" flood-opacity="0.2" />
             </filter>
           </defs>
           <g id="innerLeftGroup" filter="url(#drapeDrop)"></g>

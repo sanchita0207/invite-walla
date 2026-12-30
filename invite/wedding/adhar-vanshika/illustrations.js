@@ -12,23 +12,23 @@
           <filter id="woolFuzz" x="-18%" y="-18%" width="136%" height="136%">
             <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" result="noise" />
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" result="fuzzy" />
-            <feDropShadow in="fuzzy" dx="0" dy="3.2" stdDeviation="2.5" flood-color="#453036" flood-opacity="0.24" />
+            <feDropShadow in="fuzzy" dx="0" dy="3.2" stdDeviation="2.5" flood-color="#2f332b" flood-opacity="0.24" />
           </filter>
           <radialGradient id="pearl3D" cx="32%" cy="28%" r="72%">
             <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="45%" stop-color="#f7eef1" />
-            <stop offset="85%" stop-color="#d5c1c7" />
-            <stop offset="100%" stop-color="#b49ca3" />
+            <stop offset="45%" stop-color="#f6f3ec" />
+            <stop offset="85%" stop-color="#d3cdbe" />
+            <stop offset="100%" stop-color="#aba494" />
           </radialGradient>
           <radialGradient id="roseDeep3D" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#c98590" />
-            <stop offset="55%" stop-color="#9e5964" />
-            <stop offset="100%" stop-color="#763c46" />
+            <stop offset="0%" stop-color="#e4d3b0" />
+            <stop offset="55%" stop-color="#c8b184" />
+            <stop offset="100%" stop-color="#967f54" />
           </radialGradient>
           <radialGradient id="roseCream3D" cx="35%" cy="30%" r="70%">
             <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="60%" stop-color="#efe0e4" />
-            <stop offset="100%" stop-color="#ccb4bb" />
+            <stop offset="60%" stop-color="#f1ece0" />
+            <stop offset="100%" stop-color="#cbc3b0" />
           </radialGradient>
           <linearGradient id="leaf3D" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#9aa88f" />
@@ -41,9 +41,9 @@
             <stop offset="100%" stop-color="#3c4a30" />
           </linearGradient>
           <linearGradient id="stone3D" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fcf7f8" />
-            <stop offset="65%" stop-color="#eadce0" />
-            <stop offset="100%" stop-color="#cbb7bd" />
+            <stop offset="0%" stop-color="#fcfaf5" />
+            <stop offset="65%" stop-color="#ebe6d9" />
+            <stop offset="100%" stop-color="#c8c2b3" />
           </linearGradient>
           <linearGradient id="goldBullion" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#f5e1ab" />
@@ -67,14 +67,19 @@
             <stop offset="100%" stop-color="#876222" />
           </linearGradient>
           <linearGradient id="safaRose" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e4b6be" />
-            <stop offset="55%" stop-color="#b9727e" />
-            <stop offset="100%" stop-color="#8c4b57" />
+            <stop offset="0%" stop-color="#fbf4e3" />
+            <stop offset="55%" stop-color="#e3d1ab" />
+            <stop offset="100%" stop-color="#b5965b" />
           </linearGradient>
           <linearGradient id="dholWood" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#c4787e" />
-            <stop offset="50%" stop-color="#944a52" />
-            <stop offset="100%" stop-color="#652c33" />
+            <stop offset="0%" stop-color="#a3734a" />
+            <stop offset="50%" stop-color="#784c2a" />
+            <stop offset="100%" stop-color="#4e2f18" />
+          </linearGradient>
+          <linearGradient id="doliSage" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8b9f85" />
+            <stop offset="55%" stop-color="#5d7258" />
+            <stop offset="100%" stop-color="#3f503c" />
           </linearGradient>
           <linearGradient id="moonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#fffdf4" />
@@ -91,7 +96,7 @@
 
   const woolRose = (cx, cy, r, isCream = false) => {
     const fill = isCream ? 'url(#roseCream3D)' : 'url(#roseDeep3D)';
-    const stitch = isCream ? '#c4a6ae' : '#ebc9cf';
+    const stitch = isCream ? '#b8ae99' : '#f7efd9';
     return `
       <g transform="translate(${cx},${cy})" filter="url(#woolFuzz)">
         <circle r="${r}" fill="${fill}" />
@@ -119,7 +124,7 @@
   `;
 
   const pearlBead = (cx, cy, r = 3.2) => `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#pearl3D)" stroke="#bba7ad" stroke-width="0.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#pearl3D)" stroke="#b0a999" stroke-width="0.5"/>
   `;
 
   const goldStar = (cx, cy, s = 1) => `
@@ -203,17 +208,17 @@
     iconSehraBandi: `<svg viewBox="0 0 92 86" width="80" height="74" xmlns="http://www.w3.org/2000/svg">
       <g filter="url(#woolFuzz)">
         <!-- Kalgi plume (feathers) rising from brooch -->
-        <path d="M51,26 C55,14 63,8 70,12 C64,17 60,22 57,28 Z" fill="url(#pearl3D)" stroke="#bfa8af" stroke-width="0.8"/>
-        <path d="M49,25 C51,12 56,5 62,6 C58,13 55,19 53,26 Z" fill="#fffaf4" stroke="#ccb7bd" stroke-width="0.8"/>
+        <path d="M51,26 C55,14 63,8 70,12 C64,17 60,22 57,28 Z" fill="url(#pearl3D)" stroke="#b3ac9c" stroke-width="0.8"/>
+        <path d="M49,25 C51,12 56,5 62,6 C58,13 55,19 53,26 Z" fill="#fffdf8" stroke="#c6c0b2" stroke-width="0.8"/>
         <!-- Folded Dusty-Rose Safa / Turban -->
-        <path d="M18,46 C14,29 28,16 46,16 C64,16 78,29 74,46 C66,52 26,52 18,46 Z" fill="url(#safaRose)" stroke="#7c3e49" stroke-width="1.1"/>
+        <path d="M18,46 C14,29 28,16 46,16 C64,16 78,29 74,46 C66,52 26,52 18,46 Z" fill="url(#safaRose)" stroke="#8c6d36" stroke-width="1.1"/>
         <!-- Turban wrap pleat stitches -->
-        <path d="M19,40 Q46,20 72,34" fill="none" stroke="#f4dbe0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-        <path d="M22,30 Q48,38 74,42" fill="none" stroke="#854450" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-        <path d="M24,45 Q48,30 70,45" fill="none" stroke="#f6e3e7" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <path d="M19,40 Q46,20 72,34" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+        <path d="M22,30 Q48,38 74,42" fill="none" stroke="#a68548" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M24,45 Q48,30 70,45" fill="none" stroke="#fff8e8" stroke-width="1.6" stroke-dasharray="3 2"/>
         <!-- Gold bullion Sarpech / Kalgi brooch -->
         <ellipse cx="50" cy="30" rx="5.5" ry="7.2" fill="url(#goldBullion)" stroke="#845f1f" stroke-width="1"/>
-        <circle cx="50" cy="30" r="2.6" fill="url(#roseDeep3D)"/>
+        <circle cx="50" cy="30" r="2.6" fill="url(#hennaGreen)"/>
         <!-- Gold forehead patti band -->
         <path d="M18,46 Q46,53 74,46" fill="none" stroke="url(#goldBullion)" stroke-width="4" stroke-linecap="round"/>
       </g>
@@ -226,7 +231,7 @@
             const y = 55 + j * 7.5 + (i % 2) * 1.5;
             dots += pearlBead(x, y, j === len - 1 ? 2.8 : 2.3);
           }
-          return `<line x1="${x}" y1="49" x2="${x}" y2="${55 + (len - 1) * 7.5}" stroke="#c9b4ba" stroke-width="0.9"/>${dots}`;
+          return `<line x1="${x}" y1="49" x2="${x}" y2="${55 + (len - 1) * 7.5}" stroke="#c2bcad" stroke-width="0.9"/>${dots}`;
         })
         .join('')}
       ${woolRose(20, 46, 5.2, true)}
@@ -244,18 +249,18 @@
       </g>
       <g filter="url(#woolFuzz)">
         <!-- Dhol body -->
-        <path d="M22,30 L72,30 C77,30 77,60 72,60 L22,60 C17,60 17,30 22,30 Z" fill="url(#dholWood)" stroke="#512126" stroke-width="1.2"/>
+        <path d="M22,30 L72,30 C77,30 77,60 72,60 L22,60 C17,60 17,30 22,30 Z" fill="url(#dholWood)" stroke="#3c2210" stroke-width="1.2"/>
         <!-- Stitched center decorative band -->
         <rect x="42" y="30" width="10" height="30" fill="url(#goldBullion)" opacity="0.35"/>
         <!-- Left & right ivory drumheads -->
-        <ellipse cx="22" cy="45" rx="6.5" ry="15" fill="url(#stone3D)" stroke="#8b7379" stroke-width="1.2"/>
-        <ellipse cx="72" cy="45" rx="6.5" ry="15" fill="url(#stone3D)" stroke="#8b7379" stroke-width="1.2"/>
+        <ellipse cx="22" cy="45" rx="6.5" ry="15" fill="url(#stone3D)" stroke="#6d685c" stroke-width="1.2"/>
+        <ellipse cx="72" cy="45" rx="6.5" ry="15" fill="url(#stone3D)" stroke="#6d685c" stroke-width="1.2"/>
         <!-- Gold bullion zig-zag tension ropes -->
         <polyline points="24,31 36,59 47,31 58,59 70,31" fill="none" stroke="url(#goldBullion)" stroke-width="2.1" stroke-linejoin="round"/>
         <polyline points="24,59 36,31 47,59 58,31 70,59" fill="none" stroke="#f7e7ba" stroke-width="1.2" stroke-dasharray="2.5 1.8" stroke-linejoin="round"/>
         <!-- Festive side tassels -->
-        <line x1="36" y1="60" x2="34" y2="69" stroke="#985560" stroke-width="1.8"/>
-        <line x1="58" y1="60" x2="60" y2="69" stroke="#985560" stroke-width="1.8"/>
+        <line x1="36" y1="60" x2="34" y2="69" stroke="#5c7058" stroke-width="1.8"/>
+        <line x1="58" y1="60" x2="60" y2="69" stroke="#5c7058" stroke-width="1.8"/>
       </g>
       ${woolMarigold(34, 70, 5.2)}
       ${woolMarigold(60, 70, 5.2)}
@@ -284,13 +289,13 @@
         <circle cx="8" cy="44" r="3" fill="url(#goldBullion)"/>
         <circle cx="86" cy="44" r="3" fill="url(#goldBullion)"/>
         <!-- Curved domed canopy -->
-        <path d="M25,44 C26,31 36,27 47,27 C58,27 68,31 69,44 Z" fill="url(#safaRose)" stroke="#7c3e49" stroke-width="1"/>
+        <path d="M25,44 C26,31 36,27 47,27 C58,27 68,31 69,44 Z" fill="url(#doliSage)" stroke="#3b4b38" stroke-width="1"/>
         <circle cx="47" cy="24" r="3" fill="url(#goldBullion)" stroke="#845f1f" stroke-width="0.7"/>
         <!-- Palanquin body -->
-        <rect x="27" y="44" width="40" height="26" rx="3" fill="url(#stone3D)" stroke="#a88f96" stroke-width="1.2"/>
+        <rect x="27" y="44" width="40" height="26" rx="3" fill="url(#stone3D)" stroke="#918c7f" stroke-width="1.2"/>
         <!-- Draped parted blush curtains -->
-        <path d="M27,44 L45,44 C41,54 34,60 27,64 Z" fill="url(#safaRose)" opacity="0.92"/>
-        <path d="M67,44 L49,44 C53,54 60,60 67,64 Z" fill="url(#safaRose)" opacity="0.92"/>
+        <path d="M27,44 L45,44 C41,54 34,60 27,64 Z" fill="url(#doliSage)" opacity="0.92"/>
+        <path d="M67,44 L49,44 C53,54 60,60 67,64 Z" fill="url(#doliSage)" opacity="0.92"/>
         <!-- Base embroidered trim -->
         <line x1="25" y1="70" x2="69" y2="70" stroke="url(#goldBullion)" stroke-width="3" stroke-linecap="round"/>
       </g>

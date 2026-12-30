@@ -282,7 +282,7 @@
 
     const basePath = createSvgEl('path', {
       fill: isRight ? 'url(#silkBaseGradR)' : 'url(#silkBaseGradL)',
-      stroke: '#b5949e',
+      stroke: '#afa897',
       'stroke-width': '0.9',
     });
     group.appendChild(basePath);
@@ -296,7 +296,7 @@
     for (let i = 1; i < NUM_PLEATS; i++) {
       const p = createSvgEl('path', {
         fill: 'none',
-        stroke: i % 2 === 0 ? '#bd9ea8' : '#fff8fa',
+        stroke: i % 2 === 0 ? '#bcb5a5' : '#fffdf8',
         opacity: i % 2 === 0 ? '0.52' : '0.58',
         'stroke-linecap': 'round',
       });
@@ -338,7 +338,7 @@
       const c = createSvgEl('circle', {
         r: '2.6',
         fill: 'url(#curtainPearl)',
-        stroke: '#b5949e',
+        stroke: '#afa897',
         'stroke-width': '0.45',
       });
       hemPearls.push(c);
