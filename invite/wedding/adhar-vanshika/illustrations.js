@@ -301,19 +301,6 @@
       ${woolRose(69, 72, 4.6, false)}
       ${pearlBead(47, 59, 2.3)}
     </svg>`,
-
-    vineDivider: `<svg viewBox="0 0 430 42" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="21" x2="430" y2="21" stroke="#68765e" stroke-width="2.4" stroke-dasharray="4 1.5" filter="url(#woolFuzz)"/>
-      ${[36, 98, 162, 224, 288, 352, 404]
-        .map(
-          (x, i) => `
-        ${woolLeaf(x - 12, 14, 9, 4, -24)}
-        ${woolLeaf(x + 12, 28, 9, 4, -24)}
-        ${woolRose(x, 21, 7.5, i % 2 === 1)}
-      `
-        )
-        .join('')}
-    </svg>`,
   };
 
   window.getWoolSVG = (name) => svgs[name] || '';
@@ -325,5 +312,4 @@
   };
 
   setSVG('climbingRosesFrame', 'climbingRosesFrame');
-  setSVG('vineDivider', 'vineDivider');
 })();

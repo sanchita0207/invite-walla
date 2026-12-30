@@ -192,36 +192,59 @@
         </button>
       </div>
 
-      <!-- Curtain Stage (SVG Tie-Back Wool Curtains & Title) -->
+      <!-- Inner Stage (Ornate Silk Tie-Back Drapes & Arch Framing Title) -->
       <div class="curtain-stage" id="curtainStage">
-        <div class="inner-curtain-valance" aria-hidden="true">
-          <div class="valance-swag"></div>
-          <div class="valance-swag valance-swag-center"></div>
-          <div class="valance-swag"></div>
+        <!-- Delicate Embroidered Floral Garland Crown (replaces flat valance blobs) -->
+        <div class="inner-curtain-garland" aria-hidden="true">
+          <img src="assets/ceremony-garland.png" alt="" width="860" height="270" class="wool-asset" />
         </div>
 
-        <svg class="inner-curtain-svg" id="innerCurtainSvg" viewBox="0 0 430 360" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Subtle Gold-Framed Alcove Arch Behind the Silk Drapes -->
+        <div class="inner-alcove-arch" aria-hidden="true">
+          <span class="alcove-diamond"></span>
+        </div>
+
+        <svg class="inner-curtain-svg" id="innerCurtainSvg" viewBox="0 0 430 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
           <defs>
-            <filter id="curtainWool" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" result="noise" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0 0.80  0 0 0 0.14 0" in="noise" result="grain" />
-              <feComposite in="grain" in2="SourceGraphic" operator="atop" />
-            </filter>
-            <linearGradient id="curtainBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#d8c8cd" />
-              <stop offset="25%" stop-color="#efe5e8" />
-              <stop offset="50%" stop-color="#cfbeba" />
-              <stop offset="75%" stop-color="#f2e8eb" />
-              <stop offset="100%" stop-color="#dfd0d5" />
+            <linearGradient id="silkBaseGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c9acb5" />
+              <stop offset="18%" stop-color="#f2e4e9" />
+              <stop offset="38%" stop-color="#cfb4bc" />
+              <stop offset="58%" stop-color="#fcf4f6" />
+              <stop offset="78%" stop-color="#d8bfc7" />
+              <stop offset="100%" stop-color="#ebd7de" />
+            </linearGradient>
+            <linearGradient id="silkBaseGradR" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#c9acb5" />
+              <stop offset="18%" stop-color="#f2e4e9" />
+              <stop offset="38%" stop-color="#cfb4bc" />
+              <stop offset="58%" stop-color="#fcf4f6" />
+              <stop offset="78%" stop-color="#d8bfc7" />
+              <stop offset="100%" stop-color="#ebd7de" />
+            </linearGradient>
+            <linearGradient id="silkSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#9e7a84" stop-opacity="0.22" />
+              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.16" />
+              <stop offset="62%" stop-color="#c7a3ae" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#8b6973" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="drapeGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3dfad" />
+              <stop offset="45%" stop-color="#c39a4e" />
+              <stop offset="78%" stop-color="#9a7230" />
+              <stop offset="100%" stop-color="#e8cf95" />
             </linearGradient>
             <radialGradient id="curtainPearl" cx="32%" cy="28%" r="72%">
               <stop offset="0%" stop-color="#ffffff" />
               <stop offset="55%" stop-color="#f6ecef" />
-              <stop offset="100%" stop-color="#bfa8af" />
+              <stop offset="100%" stop-color="#b99fa7" />
             </radialGradient>
+            <filter id="drapeDrop" x="-12%" y="-6%" width="124%" height="114%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#4d3239" flood-opacity="0.2" />
+            </filter>
           </defs>
-          <g id="innerLeftGroup"></g>
-          <g id="innerRightGroup"></g>
+          <g id="innerLeftGroup" filter="url(#drapeDrop)"></g>
+          <g id="innerRightGroup" filter="url(#drapeDrop)"></g>
         </svg>
 
         <div class="hero-title-reveal" id="heroTitleReveal">
@@ -230,14 +253,8 @@
             <span class="ampersand">&amp;</span>
             <span id="heroBrideName">Vanshika</span>
           </h1>
+          <div class="hero-date-rule" aria-hidden="true"></div>
           <p class="wedding-date" id="heroWeddingDate">9 February 2027</p>
-        </div>
-
-        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-          <span>SCROLL TO OPEN</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
         </div>
       </div>
 
@@ -432,7 +449,9 @@
           All celebrations will be held at Mantra The Sterling, Haridwar.
         </p>
 
-        <div class="vine-divider" id="vineDivider" aria-hidden="true"></div>
+        <div class="vine-divider" id="vineDivider" aria-hidden="true">
+          <img id="assetVineDivider" src="assets/beaded-ribbon.png" alt="" width="860" height="483" loading="lazy" class="wool-asset" />
+        </div>
       </section>
 
       <!-- =========================================================

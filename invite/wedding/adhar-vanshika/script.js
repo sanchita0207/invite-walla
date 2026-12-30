@@ -157,6 +157,7 @@
       setImgSrc('assetWisteria', data.assets.wisteriaTop);
       setImgSrc('assetSwans', data.assets.swans);
       setImgSrc('assetBeadedRibbon', data.assets.beadedRibbon);
+      setImgSrc('assetVineDivider', data.assets.beadedRibbon);
       setImgSrc('assetArchedGarland', data.assets.archedGarland);
       setImgSrc('assetPearlBorder', data.assets.pearlBorder);
       setImgSrc('assetCeremonyGarland', data.assets.ceremonyGarland);
@@ -191,6 +192,9 @@
       unlockScroll();
       return;
     }
+
+    // Two-act reveal: inner silk drapes glide open smoothly as outer palace doors part
+    setTimeout(animateInnerOpen, 950);
 
     // Wait for 3D door swing (2.4s + 0.25s delay = 2.65s) to finish before settling
     setTimeout(unlockScroll, 2750);
@@ -253,7 +257,7 @@
   }
 
   // =========================================================
-  // 4. TIE-BACK CURTAINS (REUSED SVG NODES — NO innerHTML THRASH)
+  // 4. INNER SILK TIE-BACK DRAPES WITH GOLD TASSELS (AUTO-OPEN)
   // =========================================================
   const curtainStage = document.getElementById('curtainStage');
   const innerLeftGroup = document.getElementById('innerLeftGroup');
@@ -262,7 +266,7 @@
 
   const NUM_PLEATS = 7;
   const EDGE_STEPS = 22;
-  const MAX_HEM_STEPS = 18;
+  const MAX_HEM_STEPS = 16;
 
   function createSvgEl(tag, attrs) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -275,55 +279,120 @@
   function initSide(group, isRight) {
     if (!group) return null;
     group.textContent = '';
+
     const basePath = createSvgEl('path', {
-      fill: 'url(#curtainBaseGrad)',
-      stroke: '#bba7ad',
-      'stroke-width': '1',
+      fill: isRight ? 'url(#silkBaseGradR)' : 'url(#silkBaseGradL)',
+      stroke: '#b5949e',
+      'stroke-width': '0.9',
     });
     group.appendChild(basePath);
+
+    const sheenPath = createSvgEl('path', {
+      fill: 'url(#silkSheen)',
+    });
+    group.appendChild(sheenPath);
 
     const pleats = [];
     for (let i = 1; i < NUM_PLEATS; i++) {
       const p = createSvgEl('path', {
         fill: 'none',
-        stroke: i % 2 === 0 ? '#c3b1b7' : '#f7eff2',
-        opacity: i % 2 === 0 ? '0.55' : '0.45',
+        stroke: i % 2 === 0 ? '#bd9ea8' : '#fff8fa',
+        opacity: i % 2 === 0 ? '0.52' : '0.58',
+        'stroke-linecap': 'round',
       });
       pleats.push(p);
       group.appendChild(p);
     }
 
-    const grainPath = createSvgEl('path', {
+    // Antique-gold embroidered inner border ribbon
+    const goldEdge = createSvgEl('path', {
       fill: 'none',
-      filter: 'url(#curtainWool)',
+      stroke: 'url(#drapeGoldTrim)',
+      'stroke-width': '2.4',
+      'stroke-linecap': 'round',
     });
-    group.appendChild(grainPath);
+    group.appendChild(goldEdge);
 
+    // Scalloped 3D pearl beading along inner curve
     const edgePearls = [];
     for (let i = 0; i <= EDGE_STEPS; i++) {
       const c = createSvgEl('circle', {
-        r: '3.4',
+        r: '2.8',
         fill: 'url(#curtainPearl)',
-        stroke: '#b8a1a8',
+        stroke: '#c39a4e',
         'stroke-width': '0.5',
       });
       edgePearls.push(c);
       group.appendChild(c);
     }
 
+    // Bottom gold hem & pearl fringe
+    const hemGold = createSvgEl('line', {
+      stroke: 'url(#drapeGoldTrim)',
+      'stroke-width': '2.2',
+    });
+    group.appendChild(hemGold);
+
     const hemPearls = [];
     for (let i = 1; i <= MAX_HEM_STEPS; i++) {
       const c = createSvgEl('circle', {
-        r: '3.2',
+        r: '2.6',
         fill: 'url(#curtainPearl)',
-        stroke: '#b8a1a8',
-        'stroke-width': '0.5',
+        stroke: '#b5949e',
+        'stroke-width': '0.45',
       });
       hemPearls.push(c);
       group.appendChild(c);
     }
 
-    return { isRight, basePath, grainPath, pleats, edgePearls, hemPearls };
+    // Ornate gold bullion tie-back cord & hanging tassel
+    const tieGroup = createSvgEl('g', { opacity: '0' });
+    const tieCord = createSvgEl('path', {
+      fill: 'none',
+      stroke: 'url(#drapeGoldTrim)',
+      'stroke-width': '3.4',
+      'stroke-linecap': 'round',
+    });
+    const tieKnot = createSvgEl('circle', {
+      r: '4.8',
+      fill: 'url(#drapeGoldTrim)',
+      stroke: '#8a6526',
+      'stroke-width': '0.9',
+    });
+    const tasselCord = createSvgEl('line', {
+      stroke: 'url(#drapeGoldTrim)',
+      'stroke-width': '2',
+    });
+    const tasselBell = createSvgEl('path', {
+      fill: 'url(#drapeGoldTrim)',
+      stroke: '#8a6526',
+      'stroke-width': '0.7',
+    });
+    const tasselPearl = createSvgEl('circle', {
+      r: '2.5',
+      fill: 'url(#curtainPearl)',
+      stroke: '#8a6526',
+      'stroke-width': '0.5',
+    });
+    tieGroup.append(tieCord, tasselCord, tasselBell, tasselPearl, tieKnot);
+    group.appendChild(tieGroup);
+
+    return {
+      isRight,
+      basePath,
+      sheenPath,
+      pleats,
+      goldEdge,
+      edgePearls,
+      hemGold,
+      hemPearls,
+      tieGroup,
+      tieCord,
+      tieKnot,
+      tasselCord,
+      tasselBell,
+      tasselPearl,
+    };
   }
 
   const leftCurtainNodes = initSide(innerLeftGroup, false);
@@ -332,24 +401,29 @@
   function updateSide(nodes, t) {
     if (!nodes) return;
     const lerp = (a, b) => a + (b - a) * t;
-    const xTop = lerp(215, 136);
+    const xTop = lerp(215, 130);
     const xPinch = lerp(215, 34);
-    const xBot = lerp(215, 84);
-    const yTop = 36;
-    const yPinch = 216;
-    const yBot = 342;
+    const xBot = lerp(215, 92);
+    const yTop = 26;
+    const yPinch = 208;
+    const yBot = 348;
 
     const mx = (x) => (nodes.isRight ? 430 - x : x);
     const x0 = mx(0);
     const xt = mx(xTop);
     const xp = mx(xPinch);
     const xb = mx(xBot);
+    const sgn = nodes.isRight ? -1 : 1;
 
-    const d = `M ${x0},${yTop} L ${xt},${yTop} C ${xt},${yTop + 70} ${xp + (nodes.isRight ? -10 : 10)},${yPinch - 45} ${xp},${yPinch} C ${xp + (nodes.isRight ? -6 : 6)},${yPinch + 45} ${xb},${yBot - 40} ${xb},${yBot} L ${x0},${yBot} Z`;
+    const d = `M ${x0},${yTop} L ${xt},${yTop} C ${xt},${yTop + 74} ${xp + sgn * 12},${yPinch - 44} ${xp},${yPinch} C ${xp + sgn * 6},${yPinch + 44} ${xb},${yBot - 38} ${xb},${yBot} L ${x0},${yBot} Z`;
     nodes.basePath.setAttribute('d', d);
-    nodes.grainPath.setAttribute('d', d);
+    nodes.sheenPath.setAttribute('d', d);
 
-    const pleatWidth = lerp(9, 4.5).toFixed(1);
+    // Inner curved gold border stroke
+    const edgeD = `M ${xt},${yTop} C ${xt},${yTop + 74} ${xp + sgn * 12},${yPinch - 44} ${xp},${yPinch} C ${xp + sgn * 6},${yPinch + 44} ${xb},${yBot - 38} ${xb},${yBot}`;
+    nodes.goldEdge.setAttribute('d', edgeD);
+
+    const pleatWidth = lerp(8.5, 4.2).toFixed(1);
     for (let i = 1; i < NUM_PLEATS; i++) {
       const frac = i / NUM_PLEATS;
       const pxTop = mx(xTop * frac);
@@ -362,109 +436,83 @@
     for (let i = 0; i <= EDGE_STEPS; i++) {
       const s = i / EDGE_STEPS;
       let px, py;
-      if (s <= 0.58) {
-        const u = s / 0.58;
+      if (s <= 0.56) {
+        const u = s / 0.56;
         px = mx(xTop + (xPinch - xTop) * (u * u * (3 - 2 * u)));
         py = yTop + (yPinch - yTop) * u;
       } else {
-        const u = (s - 0.58) / 0.42;
+        const u = (s - 0.56) / 0.44;
         px = mx(xPinch + (xBot - xPinch) * (u * u * (3 - 2 * u)));
         py = yPinch + (yBot - yPinch) * u;
       }
-      nodes.edgePearls[i].setAttribute('cx', px.toFixed(1));
+      nodes.edgePearls[i].setAttribute('cx', (px - sgn * 5).toFixed(1));
       nodes.edgePearls[i].setAttribute('cy', py.toFixed(1));
     }
+
+    // Bottom gold hem & pearl fringe
+    nodes.hemGold.setAttribute('x1', String(x0));
+    nodes.hemGold.setAttribute('y1', String(yBot));
+    nodes.hemGold.setAttribute('x2', xb.toFixed(1));
+    nodes.hemGold.setAttribute('y2', String(yBot));
 
     const hemSteps = Math.max(4, Math.min(MAX_HEM_STEPS, Math.round(xBot / 12)));
     for (let i = 0; i < MAX_HEM_STEPS; i++) {
       const c = nodes.hemPearls[i];
       if (i < hemSteps) {
         const u = (i + 1) / hemSteps;
-        const hx = mx(xBot * (1 - u));
-        c.setAttribute('cx', hx.toFixed(1));
-        c.setAttribute('cy', String(yBot));
+        c.setAttribute('cx', mx(xBot * (1 - u)).toFixed(1));
+        c.setAttribute('cy', String(yBot + 2));
         c.setAttribute('display', '');
       } else {
         c.setAttribute('display', 'none');
       }
     }
+
+    // Gold bullion tie-back cord & hanging tassel fade in as drapes cinch
+    const tieOpacity = Math.min(1, Math.max(0, (t - 0.18) / 0.42));
+    nodes.tieGroup.setAttribute('opacity', tieOpacity.toFixed(3));
+    const cordStartY = yPinch - 26;
+    nodes.tieCord.setAttribute('d', `M ${x0},${cordStartY} Q ${mx(xPinch * 0.5)},${yPinch + 4} ${xp},${yPinch}`);
+    nodes.tieKnot.setAttribute('cx', xp.toFixed(1));
+    nodes.tieKnot.setAttribute('cy', String(yPinch));
+    nodes.tasselCord.setAttribute('x1', xp.toFixed(1));
+    nodes.tasselCord.setAttribute('y1', String(yPinch));
+    nodes.tasselCord.setAttribute('x2', (xp + sgn * 4).toFixed(1));
+    nodes.tasselCord.setAttribute('y2', String(yPinch + 16));
+    const tx = xp + sgn * 4;
+    nodes.tasselBell.setAttribute(
+      'd',
+      `M ${tx - 3},${yPinch + 16} L ${tx + 3},${yPinch + 16} L ${tx + 6.5},${yPinch + 34} Q ${tx},${yPinch + 37} ${tx - 6.5},${yPinch + 34} Z`
+    );
+    nodes.tasselPearl.setAttribute('cx', tx.toFixed(1));
+    nodes.tasselPearl.setAttribute('cy', String(yPinch + 14));
   }
 
   let innerOpen = 0;
-  let pendingInnerFrame = false;
 
-  function applyInnerOpen() {
-    pendingInnerFrame = false;
+  function setInnerOpen(val) {
+    innerOpen = Math.min(1, Math.max(0, val));
     if (curtainStage) {
       curtainStage.style.setProperty('--inner-open', innerOpen.toFixed(3));
-      curtainStage.classList.toggle('inner-opened', innerOpen > 0.1);
     }
     updateSide(leftCurtainNodes, innerOpen);
     updateSide(rightCurtainNodes, innerOpen);
   }
 
-  function setInnerOpen(val) {
-    // Clamp monotonically once fully opened so trackpad bounce never slams curtains shut
-    const next = Math.min(1, Math.max(innerOpen === 1 ? 1 : 0, val));
-    if (next === innerOpen) return;
-    innerOpen = next;
-    if (!pendingInnerFrame) {
-      pendingInnerFrame = true;
-      window.requestAnimationFrame(applyInnerOpen);
+  function animateInnerOpen() {
+    const start = performance.now();
+    const duration = 1900;
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      // Graceful weighted ease-out curve
+      const eased = 1 - Math.pow(1 - p, 3);
+      setInnerOpen(eased);
+      if (p < 1) window.requestAnimationFrame(step);
     }
+    window.requestAnimationFrame(step);
   }
 
-  applyInnerOpen();
-
-  // Wheel & Touch pinning: part inner curtains smoothly before scrolling down
-  window.addEventListener(
-    'wheel',
-    (e) => {
-      if (document.body.classList.contains('scroll-locked')) return;
-      if (e.deltaY > 0 && innerOpen < 1 && window.scrollY <= 4) {
-        e.preventDefault();
-        setInnerOpen(innerOpen + e.deltaY / 360);
-      }
-    },
-    { passive: false }
-  );
-
-  let lastTouchY = null;
-  window.addEventListener(
-    'touchstart',
-    (e) => {
-      lastTouchY = e.touches[0] ? e.touches[0].clientY : null;
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    'touchmove',
-    (e) => {
-      if (document.body.classList.contains('scroll-locked') || lastTouchY === null || !e.touches[0]) return;
-      const currentY = e.touches[0].clientY;
-      const deltaY = lastTouchY - currentY;
-      lastTouchY = currentY;
-      if (deltaY > 0 && innerOpen < 1 && window.scrollY <= 4) {
-        e.preventDefault();
-        setInnerOpen(innerOpen + deltaY / 320);
-      }
-    },
-    { passive: false }
-  );
-
-  // Guard: use instant scroll reset so smooth scrolling never fights the pin
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!document.body.classList.contains('scroll-locked') && innerOpen < 1 && window.scrollY > 0) {
-        const jumped = window.scrollY;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        setInnerOpen(innerOpen + jumped / 360);
-      }
-    },
-    { passive: true }
-  );
+  setInnerOpen(0);
 
   // =========================================================
   // 5. SCROLL-DRIVEN TIMELINE PEARL & PARALLAX VINES
