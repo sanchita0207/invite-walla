@@ -192,18 +192,11 @@
     if (!heroSection || heroSection.classList.contains('curtains-open')) return;
     heroSection.classList.add('curtains-open');
 
-    if (prefersReducedMotion) {
-      setInnerOpen(1);
-      unlockScroll();
-      return;
-    }
-
-    // Act 1: outer doors swing & clear by ~1.75s, revealing closed silk drapes.
+    // Act 1: outer doors swing/fade clear, revealing closed silk drapes.
     // Act 2: after a brief beat, inner silk drapes sweep open smoothly.
-    setTimeout(animateInnerOpen, 1850);
-
-    // Settle the outer door gate and unlock scrolling once the doors clear
-    setTimeout(unlockScroll, 1850);
+    const settleDelay = prefersReducedMotion ? 1050 : 1850;
+    setTimeout(animateInnerOpen, settleDelay);
+    setTimeout(unlockScroll, settleDelay);
   }
 
   if (openCurtainBtn) {
