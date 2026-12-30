@@ -198,11 +198,12 @@
       return;
     }
 
-    // Two-act reveal: inner silk drapes glide open smoothly as outer palace doors part
-    setTimeout(animateInnerOpen, 950);
+    // Act 1: outer doors swing & clear by ~1.75s, revealing closed silk drapes.
+    // Act 2: after a brief beat, inner silk drapes sweep open smoothly.
+    setTimeout(animateInnerOpen, 1850);
 
-    // Wait for 3D door swing (2.4s + 0.25s delay = 2.65s) to finish before settling
-    setTimeout(unlockScroll, 2750);
+    // Settle the outer door gate and unlock scrolling once the doors clear
+    setTimeout(unlockScroll, 1850);
   }
 
   if (openCurtainBtn) {
@@ -506,11 +507,11 @@
 
   function animateInnerOpen() {
     const start = performance.now();
-    const duration = 1900;
+    const duration = 1750;
     function step(now) {
       const p = Math.min(1, (now - start) / duration);
-      // Graceful weighted ease-out curve
-      const eased = 1 - Math.pow(1 - p, 3);
+      // Smooth ease-in-out so the closed drapes visibly begin parting at the center
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       setInnerOpen(eased);
       if (p < 1) window.requestAnimationFrame(step);
     }
