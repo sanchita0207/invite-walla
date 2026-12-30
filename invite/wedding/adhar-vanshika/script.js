@@ -607,12 +607,32 @@
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   }
 
+  function buildGoogleCalendarUrl({ title, start, end, location, description }) {
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title || '',
+      dates: `${start}/${end}`,
+      details: description || '',
+      location: location || '',
+      ctz: 'Asia/Kolkata',
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
   function downloadICS(event) {
     const { uid, title, start, end, location, description, filename, icsFile } = event;
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-    // On HTTP(S), navigate directly to the static .ics file:
-    // - iOS (Safari, Chrome, WhatsApp, Instagram) opens the native Apple Calendar sheet.
-    // - Android opens the default Calendar app (Google, Samsung, etc.) without requiring Google Calendar.
+    // On Android (and non-iOS browsers), browsers download .ics instead of opening an app.
+    // Opening the Google Calendar TEMPLATE URL launches the app if installed, or web Calendar otherwise.
+    if (!isIOS) {
+      window.open(buildGoogleCalendarUrl(event), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    // On ALL iOS browsers (Safari, Chrome, WhatsApp, Instagram):
+    // Navigate directly to the real static .ics file to open Apple Calendar's native "Add Event" sheet.
     if (icsFile && /^https?:$/i.test(window.location.protocol)) {
       window.location.href = icsFile;
       return;
