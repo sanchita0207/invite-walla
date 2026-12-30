@@ -1170,6 +1170,31 @@ body.scroll-locked {
   margin-top: 2px;
 }
 
+.made-by-brand {
+  margin-top: 18px;
+  font-family: var(--font-caps);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.made-by-brand a {
+  color: var(--accent-sage);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(47, 71, 48, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.made-by-brand a:hover,
+.made-by-brand a:focus-visible {
+  color: var(--accent-gold-ink);
+  border-color: var(--accent-gold-ink);
+}
+
 /* =========================================================
    REDUCED MOTION SUPPORT
    ========================================================= */
