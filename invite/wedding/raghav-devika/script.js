@@ -157,11 +157,7 @@
   function openDoors() {
     if (!doorGate || doorGate.classList.contains('doors-open')) return;
     doorGate.classList.add('doors-open');
-    if (prefersReducedMotion) {
-      settleDoors();
-      return;
-    }
-    setTimeout(settleDoors, 2500);
+    setTimeout(settleDoors, prefersReducedMotion ? 1050 : 2500);
   }
 
   if (openDoorBtn) {
